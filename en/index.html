@@ -1,73 +1,333 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="index" data-page-lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlipPact Support - English Official Support</title>
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>SlipPact - Offline Warranty, Receipt, Return Window &amp; Trial Renewal Vault</title>
+  <meta name="description" content="SlipPact is a 100% offline receipt OCR, return-window countdown, appliance warranty vault, and free-trial cancel reminder app. Hardware-backed SQLCipher AES-256 encryption, Share Sheet 3-second ingest, 1-page A4 claim PDF, zero bank links, and an $8.99 one-time lifetime unlock.">
+  <link rel="canonical" href="https://aomeios.github.io/slippact-support/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/slippact-support/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/slippact-support/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-<div class="wrap">
-<div class="brand-row">
-<span class="shield">SP</span>
-<div>
-<h1>SlipPact Support</h1>
-<p>Offline-first receipt vault for returns, warranties, and trial renewals.</p>
-</div>
-</div>
-<nav class="lang-switch" aria-label="Language">
-<a href="../en/index.html">English</a> | <a href="../zh/index.html">Traditional Chinese (TW)</a> | <a href="../ja/index.html">Japanese (JP)</a>
-</nav>
-</div>
-</header>
-<main class="wrap">
-<section class="panel">
-<h2>Three-in-one loss prevention</h2>
-<p>SlipPact keeps every purchase proof on your device and reminds you before it is too late:</p>
-<ul class="tight">
-<li><strong>Return Window:</strong> online shopping return deadlines with 48h, 24h, and morning alerts.</li>
-<li><strong>Warranty Vault:</strong> home appliance warranty cards with 30-day and 7-day check alerts.</li>
-<li><strong>Trial and Renewal:</strong> free trial cut-off guard with 72h and 24h cancel alerts.</li>
-</ul>
-</section>
-<section class="panel">
-<h2>Key features</h2>
-<ul class="tight">
-<li><strong>Share Sheet 3-Second Quick Ingest:</strong> send a receipt photo from camera, gallery, or any app and finish in 3 seconds with auto-filled shop, date, amount, and order number.</li>
-<li><strong>1-Page A4 Claim Sheet PDF:</strong> export one clean A4 page for repair claims with thumbnail, dates, serial number, and warranty summary.</li>
-<li><strong>SQLCipher AES-256 Hardware-Backed Vault:</strong> full database encryption with device keystore keys. Photos are downsampled to 2048px before OCR and encryption.</li>
-<li><strong>15-item Soft-Limit Grace Rule:</strong> the first 15 records are free with full viewing, search, alerts, and backup. Pro is a <code class="pill">$8.99 USD</code> One-Time Lifetime purchase <code class="pill">com.chris.slippact.pro.lifetime</code>. Over-limit files restore 100 percent with zero truncation and never lock old records.</li>
-<li><strong>Encrypted backup:</strong> portable <code class="pill">.slippactbak</code> files with strong password encryption for device migration. See FAQ below.</li>
-</ul>
-</section>
-<section class="panel">
-<h2>FAQ</h2>
-<dl class="faq">
-<dt>Q1: Does SlipPact need the network?</dt>
-<dd>No. It runs 100 percent offline in airplane mode. The app declares Zero INTERNET Permission. Store purchase uses only the system billing service.</dd>
-<dt>Q2: How do I move to a new phone?</dt>
-<dd>Export one encrypted <code class="pill">.slippactbak</code> file on the old phone, copy it to the new phone, then import and enter the same password. All records are written fully with zero truncation.</dd>
-<dt>Q3: What happens after 15 free records?</dt>
-<dd>Old records stay fully readable, zoomable, searchable, and exportable. Only adding record 16 or exporting a watermark-free formal A4 PDF shows the Pro upgrade sheet with your saved warranty total.</dd>
-<dt>Q4: Where is my data stored?</dt>
-<dd>Only on your device in the SQLCipher vault. Zero Cloud Servers, Zero Bank / Plaid Links, Zero Data Collection or Sharing. See <a href="privacy.html">Privacy Policy</a>.</dd>
-<dt>Q5: Receipt photo too large?</dt>
-<dd>Every image is downsampled to 2048px max edge before OCR, so 12MP and 48MP photos never cause out-of-memory crashes.</dd>
-</dl>
-</section>
-<section class="panel">
-<h2>Privacy at a glance</h2>
-<p>Zero Cloud Servers, Zero Bank / Plaid Links, Zero INTERNET Permission, Zero Data Collection or Sharing. Full text: <a href="privacy.html">Privacy Policy</a>.</p>
-<p>Support: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</section>
-</main>
-<footer class="site-footer">
-<div class="wrap">
-<p><a href="privacy.html">Privacy Policy</a> | <a href="support.html">Support</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a> | <a href="../index.html">Language entrance</a></p>
-<p>Support: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</div>
-</footer>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="SlipPact Icon">
+        <span>SlipPact</span>
+        <span class="brand-badge">100% Offline Vault</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">Overview</a>
+        <a href="#engine">4-Pillar Vault</a>
+        <a href="#compare">Why SlipPact</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="../zh/index.html" class="lang-btn" data-set-lang="zh">Traditional Chinese</a>
+        <a href="./index.html" class="lang-btn active" data-set-lang="en">English</a>
+        <a href="../ja/index.html" class="lang-btn" data-set-lang="ja">Japanese</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img src="../assets/icon.png" alt="SlipPact App Icon" class="hero-icon">
+        <div>
+          <span class="eyebrow">Hardware-Backed SQLCipher AES-256 - Share Sheet 3-Second OCR - $8.99 Lifetime Unlock</span>
+        </div>
+        <h1>Save Any Receipt in 3 Seconds.<br><span class="accent-text">Never Miss a Return, Warranty Claim, or Trial Cancel.</span></h1>
+        <p class="hero-sub">
+          Thermal paper receipts fade blank within months, cloud inventory startups shut down and wipe user vaults, and bank-linked subscription apps demand your Plaid login. SlipPact protects your shopping return deadlines, electronics warranties, and free-trial cutoffs 100% offline on your phone.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6844417615" target="_blank" rel="noopener noreferrer">
+            <span>Download on the App Store (iOS)</span>
+          </a>
+          <a class="btn btn-play" href="#android-early-access" data-open-android-modal>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+              <path d="M4.5 3.4c-.3.32-.5.8-.5 1.4v14.4c0 .6.2 1.08.5 1.4l.08.07L13.1 12.1v-.2L4.58 3.33l-.08.07z" fill="#34d399"/>
+              <path d="M15.94 14.95l-2.84-2.85v-.2l2.84-2.85.07.04 3.36 1.91c.96.54.96 1.43 0 1.98l-3.36 1.91-.07.06z" fill="#fbbf24"/>
+              <path d="M16.01 14.89L13.1 12 4.5 20.6c.32.34.84.38 1.44.04l10.07-5.75z" fill="#f43f5e"/>
+              <path d="M16.01 9.11L5.94 3.36C5.34 3.02 4.82 3.06 4.5 3.4L13.1 12l2.91-2.89z" fill="#38bdf8"/>
+            </svg>
+            <span>Get on Google Play (Android)</span>
+            <span class="btn-badge">Coming Soon</span>
+          </a>
+          <a class="btn btn-outline" href="./support.html">
+            <span>Support &amp; FAQ -&gt;</span>
+          </a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-pill">
+            <strong>Share Sheet 3-Second Ingest</strong>
+            <span>Auto-fills merchant, date, currency total &amp; order number completely offline</span>
+          </div>
+          <div class="trust-pill">
+            <strong>3-in-1 Multi-Stage Alerts</strong>
+            <span>Return windows (48h/24h/0d), warranties (30d/7d) &amp; trial cutoffs (72h/24h)</span>
+          </div>
+          <div class="trust-pill">
+            <strong>1-Page A4 Claim Sheet PDF</strong>
+            <span>Export print-ready repair proof with thermal contrast boost &amp; S/N summary</span>
+          </div>
+          <div class="trust-pill">
+            <strong>$8.99 One-Time Buyout</strong>
+            <span>15 full items free forever; zero bank links, zero cloud risk, zero subscriptions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Real Shopping, Unboxing &amp; Repair Counters</h2>
+          <p>Capture proof right from your browser or camera in 3 seconds, get warned before money slips away, and walk up to any service desk ready.</p>
+        </div>
+        <div class="showcase-grid">
+          <div class="device-card">
+            <img src="../assets/screen-ingest-en.jpg" width="660" height="1434" alt="SlipPact Share Sheet 3-second offline OCR receipt ingest" loading="lazy">
+            <h3>3-Second Share Sheet &amp; Offline OCR</h3>
+            <p>Share an Amazon screenshot, paper receipt photo, or PDF invoice. On-device OCR pre-fills details — tap one deadline capsule to finish.</p>
+          </div>
+          <div class="device-card">
+            <img src="../assets/screen-vault-en.jpg" width="660" height="1434" alt="SlipPact 3-in-1 return, warranty, and trial guard dashboard" loading="lazy">
+            <h3>3-in-1 Consumer Loss-Prevention</h3>
+            <p>Track delivery-anchored return windows, brand warranty registration deadlines, and annual trial renewals with live protected-value stats.</p>
+          </div>
+          <div class="device-card">
+            <img src="../assets/screen-claim-en.jpg" width="660" height="1434" alt="SlipPact A4 warranty repair claim PDF and service counter display" loading="lazy">
+            <h3>A4 Claim PDF &amp; Counter Display</h3>
+            <p>Combine up to 6 evidence slots (receipt, warranty stamp, serial plate) into a crisp A4 PDF or full-screen service counter card.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Eliminating the 6 Money Leaks of Everyday Purchases</h2>
+          <p>Camera rolls bury receipts without reminders, manual spreadsheets die by the third purchase, and cloud apps vanish when funding dries up.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🧾</div>
+            <h3>Faded Thermal Paper Immunity</h3>
+            <p>Thermal receipts turn unreadable within 6 months. SlipPact applies optional Thermal B&amp;W Contrast Boost and seals up to 6 photos or local multi-page PDF pages per item.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Zero-Friction 3-Second Capture</h3>
+            <p>Send images or PDFs directly from your system Share Sheet. Tap-to-fill OCR candidate chips and offline QR invoice parsing eliminate tedious manual typing.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Delivery Start &amp; Registration Guard</h3>
+            <p>Anchor online return clocks to actual delivery or pickup dates rather than order dates, and set 14/30/90-day post-purchase brand registration reminders for extended coverage.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔔</div>
+            <h3>Idempotent Multi-Stage Alerts</h3>
+            <p>Choose 09:00, 12:30, or 20:30 daily reminder delivery. Deadlines reconcile idempotently on app foreground, time-zone travel, and device reboot so alerts never drop silently.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🖨️</div>
+            <h3>1-Tap A4 Repair Proof &amp; Counter Mode</h3>
+            <p>Generate a clean A4 support packet showing high-contrast receipt imagery, model, serial number, RMA tracking, and coverage dates — or flash full-screen Counter Mode in store.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>Anti-Plaid Hardware SQLCipher Vault</h3>
+            <p>Zero bank logins, zero cloud servers, and zero Android INTERNET permission. Protected by Keychain/Keystore 256-bit SQLCipher plus portable .slippactbak AES-256-GCM backups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="arch-box">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <h2>4-Pillar On-Device Vault &amp; Deadline Architecture</h2>
+            <p>Every image downsample, OCR parse, calendar countdown, and cryptographic write executes locally on your device in milliseconds — even in Airplane Mode.</p>
+          </div>
+          <div class="engine-steps">
+            <div class="engine-step">
+              <div class="step-num">Stage 1 - Zero-OOM Capture</div>
+              <h4>2048px Safe Downsampler &amp; OCR</h4>
+              <p>Compresses 12MP/48MP photos to crisp 2048px JPEGs (&lt; 350 KB) on a background thread before Apple Vision / ML Kit offline text recognition.</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">Stage 2 - Pure-Calendar Math</div>
+              <h4>DeadlineScheduleEngine</h4>
+              <p>Computes multi-stage return, warranty, registration, and recurring trial alerts using pure calendar dates with zero DST or time-zone drift.</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">Stage 3 - Support Evidence</div>
+              <h4>ClaimSheetSpec &amp; Counter Card</h4>
+              <p>Renders print-ready A4 PDF claim sheets offline via native PDFKit / PdfDocument alongside one-tap serial number and RMA copy.</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">Stage 4 - Hardware Crypto</div>
+              <h4>SQLCipher &amp; .slippactbak</h4>
+              <p>Wraps a 32-byte DeviceSecret in hardware Keystore/Keychain and exports PBKDF2-HMAC-SHA256 (1,200,000 iterations) + AES-256-GCM cold backups.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Shoppers &amp; Minimalists Choose SlipPact</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-slippact">SlipPact</th>
+                <th>Phone Photos &amp; Notes</th>
+                <th>Cloud Home Inventory Apps</th>
+                <th>Bank-Linked Subscription Trackers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Capture Speed &amp; Friction</td>
+                <td class="col-slippact">✅ 3-sec Share Sheet + Offline OCR</td>
+                <td>⚠️ Fast photo, zero structured search</td>
+                <td>❌ 5-min multi-field manual forms</td>
+                <td>❌ Requires linking bank / Plaid login</td>
+              </tr>
+              <tr>
+                <td>Return + Warranty + Trial Alerts</td>
+                <td class="col-slippact">✅ All 3 unified with multi-stage alerts</td>
+                <td>❌ Zero automatic deadline reminders</td>
+                <td>⚠️ Warranties only; weak return/trial flow</td>
+                <td>❌ Subscriptions only; ignores returns &amp; 3C</td>
+              </tr>
+              <tr>
+                <td>A4 Repair Claim PDF &amp; Counter Card</td>
+                <td class="col-slippact">✅ 1-tap A4 PDF + Thermal B&amp;W Boost</td>
+                <td>❌ Fragmented raw screenshots</td>
+                <td>⚠️ Often locked behind annual paywall</td>
+                <td>❌ Not supported</td>
+              </tr>
+              <tr>
+                <td>Cloud Shutdown &amp; Privacy Risk</td>
+                <td class="col-slippact">✅ 100% local SQLCipher, 0 server risk</td>
+                <td>⚠️ Unencrypted in shared photo feed</td>
+                <td>❌ Server shutdowns wipe cloud vaults</td>
+                <td>❌ Cloud financial data exposure</td>
+              </tr>
+              <tr>
+                <td>Pricing Model</td>
+                <td class="col-slippact"><strong>15 Free Forever</strong> or <strong>$8.99 Once</strong></td>
+                <td>Free</td>
+                <td>$20-$40/yr recurring subscription</td>
+                <td>$48-$144/yr subscription</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Stop Paying Subscriptions to Track Subscriptions.</h2>
+          <p>Intercepting just one forgotten trial renewal or returning one defective gadget pays back SlipPact Pro 5x to 10x over — for life.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="plan-pill">Free Forever - Zero Ads</span>
+            <h3>SlipPact Free</h3>
+            <div class="price-tag">$0</div>
+            <div class="price-note">No account - No bank link - Never expires</div>
+            <ul class="check-list">
+              <li><span><strong>15 full purchase &amp; trial records</strong> (active or archived)</span></li>
+              <li><span><strong>Unlimited on-device offline OCR</strong>, PDF import &amp; Share Sheet capture</span></li>
+              <li><span>Full <strong>SQLCipher AES-256 vault</strong>, Face ID / biometric lock &amp; multi-stage alerts</span></li>
+              <li><span>Single-page A4 Claim Sheet PDF (with subtle preview watermark)</span></li>
+              <li><span>Full encrypted <code>.slippactbak</code> backup export &amp; zero-truncation restore</span></li>
+            </ul>
+          </div>
+          <div class="card card-highlight">
+            <span class="plan-pill">One-Time Purchase - Own Forever</span>
+            <h3>SlipPact Pro Lifetime</h3>
+            <div class="price-tag">$8.99 <small>once (USD)</small></div>
+            <div class="price-note">Single non-consumable purchase (com.chris.slippact.pro.lifetime) - Zero recurring fees</div>
+            <ul class="check-list">
+              <li><span><strong>Unlimited receipt, return, warranty &amp; trial capacity</strong></span></li>
+              <li><span><strong>Watermark-free formal A4 Repair &amp; Return Claim PDF</strong> (1-page &amp; 2-page packets)</span></li>
+              <li><span><strong>Full Protected Value &amp; Intercepted Savings Ledger</strong> analytics</span></li>
+              <li><span><strong>Custom multi-stage reminder lead days</strong> &amp; extended warranty tracking</span></li>
+              <li><span>Instant one-tap Restore Purchases across devices on the same store account</span></li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844417615" target="_blank" rel="noopener noreferrer">
+                <span>Download on the App Store</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sovereignty-banner" id="privacy">
+          🛡️ <strong>Soft-Limit Grace Rule &amp; Zero Data Ransom Guarantee</strong>: SlipPact never locks your existing records and never truncates backups. Importing a <code>.slippactbak</code> backup with more than 15 items on the Free tier writes <strong>100% of your records intact</strong>, and every existing receipt photo, serial number copy, reminder, and backup export stays permanently accessible. Read our <a href="./privacy.html">Privacy Policy</a>, <a href="./support.html" id="faq">Support &amp; FAQ</a>, and <a href="./terms.html">Terms of Use</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="android-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="android-modal-heading" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="brand-badge">Android - Google Play Early Access</span>
+          <h3 id="android-modal-heading" class="modal-title">SlipPact for Android Early Access</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
+      </div>
+      <p class="modal-lead">
+        Built on the exact same KMP pure-calendar engine and SQLCipher 4.6.1 vault — with zero Android INTERNET permission declared in AndroidManifest.xml — SlipPact for Android is preparing for Google Play release.
+      </p>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="modal-step-tag">No Account Required - Direct Email</div>
+          <h4>Request Google Play Launch Notification</h4>
+          <p>Send us a quick note via our Support Center to be notified as soon as Android testing opens.</p>
+          <a class="btn btn-primary" href="./support.html">Contact Support Center -&gt;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 SlipPact Warranty &amp; Receipt Vault. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

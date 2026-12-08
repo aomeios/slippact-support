@@ -1,73 +1,333 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-page="index" data-page-lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlipPact 公式サポート - 日本語</title>
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>SlipPact — 共有シートから3秒登録。保証書・レシート・返品期限・無料トライアル解約忘れを防ぐ完全オフライン保管庫</title>
+  <meta name="description" content="SlipPactは家電の保証書・感熱紙レシート・ネット通販の返品期限・サブスク無料トライアル更新日を端末内で一括管理する完全オフライン保管庫です。SQLCipher AES-256暗号化、A4保証修理・サポート申請書PDF出力、口座連携不要、¥1,400の買い切りに対応。">
+  <link rel="canonical" href="https://aomeios.github.io/slippact-support/ja/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/slippact-support/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/slippact-support/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-<div class="wrap">
-<div class="brand-row">
-<span class="shield">SP</span>
-<div>
-<h1>SlipPact 公式サポート</h1>
-<p>完全オフラインのレシート金庫。返品期限・保証書・無料トライアルの三重ガード。</p>
-</div>
-</div>
-<nav class="lang-switch" aria-label="言語切り替え">
-<a href="../ja/index.html">日本語</a> | <a href="../en/index.html">英語版 (EN)</a> | <a href="../zh/index.html">繁体字中国語 (TW)</a>
-</nav>
-</div>
-</header>
-<main class="wrap">
-<section class="panel">
-<h2>三つの安心ガード</h2>
-<p>SlipPact は購入証明を端末内に保管し、期限切れの前にお知らせします。</p>
-<ul class="tight">
-<li><strong>返品期限：</strong>ネット通販の返品期限を 48時間前・24時間前・当日の朝に通知します。</li>
-<li><strong>保証書保管庫：</strong>家電の保証書を満了の 30日前と 7日前に点検通知し、修理請求を支援します。</li>
-<li><strong>無料トライアル：</strong>課金開始の 72時間前と 24時間前に解約リマインドを送り、うっかり課金を防ぎます。</li>
-</ul>
-</section>
-<section class="panel">
-<h2>主な機能</h2>
-<ul class="tight">
-<li><strong>3秒クイック登録：</strong>カメラや写真、共有シートからレシートを送るだけで、店舗名・購入日・金額・レシート番号を自動入力します。</li>
-<li><strong>A4請求書1枚出力：</strong>修理受付に使える見やすい A4 判 1枚の請求書を書き出し、縮小画像・保証期間・製造番号をまとめます。</li>
-<li><strong>SQLCipher 暗号化金庫：</strong>端末の鍵管理に守られた AES-256 暗号化保存。画像は OCR の前に長辺 2048px へ縮小します。</li>
-<li><strong>15件無料枠：</strong>最初の 15件は閲覧・拡大・検索・通知・バックアップが無料で無制限です。製品版は買い切り <code class="pill">¥1,400</code> で、超過分の復元も欠けなく書き込み、既存データをロックしません。</li>
-<li><strong>暗号化バックアップ：</strong>持ち運び可能な <code class="pill">.slippactbak</code> 暗号化バックアップで機種変更に対応します。詳しくはよくある質問をご覧ください。</li>
-</ul>
-</section>
-<section class="panel">
-<h2>よくある質問</h2>
-<dl class="faq">
-<dt>質問1：ネット接続は必要ですか。</dt>
-<dd>不要です。機内モードで完全に動作し、外部サーバーへの送信や口座連携はありません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</dd>
-<dt>質問2：機種変更時はどう移行しますか。</dt>
-<dd>旧端末で暗号化バックアップを書き出し、新端末へファイルをコピーして読み込み、同じパスワードを入力します。15件を超える .slippactbak 暗号化バックアップ復元も欠けなく完了します。</dd>
-<dt>質問3：15件無料枠と買い切り版の違いは何ですか。</dt>
-<dd>無料枠でも既存レシートの閲覧・レシート拡大・番号コピー・通知・書き出しは永久に利用できます。16件目の追加と透かし無しの正式 A4 請求書だけが買い切り ¥1,400 の案内対象です。</dd>
-<dt>質問4：オフライン動作は本当ですか。</dt>
-<dd>本当です。すべての期限計算と通知予約は端末内のオフライン動作で完結し、クラウド同期はありません。</dd>
-<dt>質問5：大きな写真で落ちませんか。</dt>
-<dd>落ちません。すべての画像は保存前に長辺 2048px へ縮小し、1200万画素や4800万画素でも安全に処理します。</dd>
-</dl>
-</section>
-<section class="panel">
-<h2>お問い合わせ</h2>
-<p>バックアップ復元や機種変更、購入のご質問は <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a> までご連絡ください。</p>
-<p><a href="privacy.html">プライバシーポリシー</a>もご確認ください。</p>
-</section>
-</main>
-<footer class="site-footer">
-<div class="wrap">
-<p><a href="privacy.html">プライバシーポリシー</a> | <a href="support.html">サポート</a> | <a href="privacy.html">プライバシーポリシー</a> | <a href="terms.html">利用規約</a> | <a href="../index.html">言語入口</a></p>
-<p>連絡先：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</div>
-</footer>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="SlipPact アイコン">
+        <span>SlipPact</span>
+        <span class="brand-badge">完全オフライン</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">ホーム</a>
+        <a href="#engine">4層暗号化設計</a>
+        <a href="#compare">機能比較</a>
+        <a href="#pricing">料金プラン</a>
+        <a href="./support.html">サポート</a>
+        <a href="./privacy.html">プライバシー</a>
+        <a href="./terms.html">利用規約</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="言語切り替え">
+        <a href="../zh/index.html" class="lang-btn" data-set-lang="zh">繁体字中国語</a>
+        <a href="../en/index.html" class="lang-btn" data-set-lang="en">英語</a>
+        <a href="./index.html" class="lang-btn active" data-set-lang="ja">日本語</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img src="../assets/icon.png" alt="SlipPact アイコン" class="hero-icon">
+        <div>
+          <span class="eyebrow">🛡️ SQLCipher ハードウェア暗号化・共有シート3秒OCR登録・¥1,400 買い切りサブスクなし</span>
+        </div>
+        <h1>スクショ共有から3秒で保管。<br><span class="accent-text">返品期限・家電保証書・無料トライアル解約忘れをゼロに。</span></h1>
+        <p class="hero-sub">
+          感熱紙レシートが半年で白紙になり、クラウド型保証書サービスが突然終了し、家計簿アプリが銀行口座連携を求める時代へ。SlipPactは購入レシート・家電保証書・サブスク更新日を100%端末内に暗号化保存し、期限切れの前に確実にお知らせします。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6844417615" target="_blank" rel="noopener noreferrer">
+            <span>App Store で入手（iOS）</span>
+          </a>
+          <a class="btn btn-play" href="#android-early-access" data-open-android-modal>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+              <path d="M4.5 3.4c-.3.32-.5.8-.5 1.4v14.4c0 .6.2 1.08.5 1.4l.08.07L13.1 12.1v-.2L4.58 3.33l-.08.07z" fill="#34d399"/>
+              <path d="M15.94 14.95l-2.84-2.85v-.2l2.84-2.85.07.04 3.36 1.91c.96.54.96 1.43 0 1.98l-3.36 1.91-.07.06z" fill="#fbbf24"/>
+              <path d="M16.01 14.89L13.1 12 4.5 20.6c.32.34.84.38 1.44.04l10.07-5.75z" fill="#f43f5e"/>
+              <path d="M16.01 9.11L5.94 3.36C5.34 3.02 4.82 3.06 4.5 3.4L13.1 12l2.91-2.89z" fill="#38bdf8"/>
+            </svg>
+            <span>Google Play で入手（Android）</span>
+            <span class="btn-badge">近日公開</span>
+          </a>
+          <a class="btn btn-outline" href="./support.html">
+            <span>サポート＆よくある質問 →</span>
+          </a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-pill">
+            <strong>共有シート3秒OCR登録</strong>
+            <span>店舗名・令和日付・合計（内税）・伝票番号を機内モードでも自動抽出</span>
+          </div>
+          <div class="trust-pill">
+            <strong>3つの期限を多段階通知</strong>
+            <span>返品期限（48h/24h/当日）・保証書（30日/7日）・無料期間（72h/24h）</span>
+          </div>
+          <div class="trust-pill">
+            <strong>A4保証修理・サポート申請書</strong>
+            <span>購入レシート・型番・シリアル番号をA4判1枚に整形してPDF出力</span>
+          </div>
+          <div class="trust-pill">
+            <strong>¥1,400（$8.99）買い切り</strong>
+            <span>無料枠15件ずっと利用可能・口座連携なし・広告ゼロ・月額課金なし</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <h2>紙箱の断捨離からネット通販・修理窓口までスマートに完結</h2>
+          <p>登録不要・通信不要。購入直後の3秒登録で、いざという時の修理受付や返品手続きに迷いません。</p>
+        </div>
+        <div class="showcase-grid">
+          <div class="device-card">
+            <img src="../assets/screen-ingest-ja.jpg" width="660" height="1434" alt="SlipPact 共有シートからの3秒オフラインOCRレシート登録" loading="lazy">
+            <h3>共有シート＆オフラインOCR</h3>
+            <p>通販の注文スクショや紙レシート写真・PDF領収書を送るだけ。端末内OCRが自動入力し、期限カプセル1タップで完了。</p>
+          </div>
+          <div class="device-card">
+            <img src="../assets/screen-vault-ja.jpg" width="660" height="1434" alt="SlipPact 返品期限・家電保証書・無料トライアルの一括管理画面" loading="lazy">
+            <h3>3つの期限ガード＆節約レポート</h3>
+            <p>商品到着日起算の返品期限、メーカー延長保証の製品登録期限、年額サブスク更新日を一目で把握できます。</p>
+          </div>
+          <div class="device-card">
+            <img src="../assets/screen-claim-ja.jpg" width="660" height="1434" alt="SlipPact A4保証修理・サポート申請書PDFと店頭提示カード" loading="lazy">
+            <h3>A4修理申請PDF＆店頭提示モード</h3>
+            <p>最大6枚の証拠画像（レシート・保証印・シリアル銘板）を暗号化保管し、A4申請書PDFや店頭用大画面カードを即座に表示。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>買い物と保証書管理で損をする「6つの落とし穴」を解消</h2>
+          <p>写真フォルダでは期限通知が届かず、手入力アプリは3件目で挫折し、クラウド依存アプリはサービス終了リスクを抱えています。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🧾</div>
+            <h3>感熱紙レシートの色あせ対策</h3>
+            <p>感熱紙の印字が薄れても安心な「白黒高コントラスト補正」を搭載。1件あたり最大6枚の画像やローカルPDF領収書を鮮明に暗号化保存します。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>手入力いらずの3秒クイック登録</h3>
+            <p>OS標準の共有シート連携に加え、日本の令和日付や「合計（内税）」を正確に読み取るオフライン解析と候補チップ入力で手間を省きます。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>到着日起算の返品期限＆製品登録通知</h3>
+            <p>ネット通販の返品期限を注文日ではなく「実際の配達完了日」から正確に計算。購入後14日・30日・90日以内のメーカー製品登録漏れも防ぎます。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔔</div>
+            <h3>通知漏れを防ぐ多段階リマインダー</h3>
+            <p>通知時刻を09:00・12:30・20:30から選択可能。アプリ起動時・タイムゾーン移動時・端末再起動時に自動で再照合し、解約忘れを防止します。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🖨️</div>
+            <h3>A4保証修理・サポート申請書を1タップ出力</h3>
+            <p>購入証明画像・型番・シリアル番号・保証期間をA4判PDFに見やすく集約。家電量販店のサービスカウンターで使える全画面提示モードも備えています。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>口座連携なし・SQLCipher暗号化金庫</h3>
+            <p>銀行口座やクレジットカード連携は一切不要。Android版は通信権限（INTERNET）ゼロ、Keychain/Keystore保護のAES-256暗号化で守ります。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="arch-box">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <h2>4層オンデバイス期限管理＆ハードウェア暗号化設計</h2>
+            <p>高画素写真の縮小からOCR解析、期限スケジュール算出、AES-256書き込みまですべて端末内で完結し、機内モードでも100%動作します。</p>
+          </div>
+          <div class="engine-steps">
+            <div class="engine-step">
+              <div class="step-num">レイヤー 1・安全縮小</div>
+              <h4>長辺2048px縮小＆端末内OCR</h4>
+              <p>12MP/48MPの元画像をバックグラウンドで2048px（350KB未満）へ最適化してメモリ落ちを防ぎ、端末内OCRで即座に文字抽出します。</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">レイヤー 2・純暦日演算</div>
+              <h4>DeadlineScheduleEngine</h4>
+              <p>純粋なカレンダー日付演算により、返品期限・保証満了・製品登録・定期更新の多段階通知を時刻ズレなく算出します。</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">レイヤー 3・証明出力</div>
+              <h4>A4申請書PDF＆店頭カード</h4>
+              <p>OS標準のオフラインPDF描画エンジンで修理受付にそのまま添えられるA4保証修理・サポート申請書を生成します。</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">レイヤー 4・暗号化金庫</div>
+              <h4>SQLCipher ＆ .slippactbak</h4>
+              <p>32バイト秘密鍵を端末セキュア領域に封入。機種変更時はPBKDF2（120万回反復）＋AES-256-GCM暗号化ファイルで安全に移行できます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>ミニマリストや賢い買い物ユーザーに SlipPact が選ばれる理由</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th class="col-slippact">SlipPact</th>
+                <th>標準の写真・メモアプリ</th>
+                <th>クラウド型保証書・資産管理</th>
+                <th>口座連携型サブスク管理</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>登録の手軽さ・スピード</td>
+                <td class="col-slippact">✅ 共有シート3秒登録＋オフラインOCR</td>
+                <td>⚠️ 撮影は早いが数千枚に埋もれて検索困難</td>
+                <td>❌ 細かい手入力フォームに5分かかり挫折</td>
+                <td>❌ 銀行口座・カード明細の連携が必須</td>
+              </tr>
+              <tr>
+                <td>返品期限＋保証書＋無料トライアル</td>
+                <td class="col-slippact">✅ 3つの期限を1つのアプリで多段階通知</td>
+                <td>❌ 自動リマインド機能なし</td>
+                <td>⚠️ 家電保証のみで返品やサブスクに非対応</td>
+                <td>❌ サブスクのみで通販返品や保証書に非対応</td>
+              </tr>
+              <tr>
+                <td>A4修理申請PDF・店頭提示カード</td>
+                <td class="col-slippact">✅ 1タップA4出力＋感熱紙くっきり補正</td>
+                <td>❌ 画像がバラバラで印字も色あせる</td>
+                <td>⚠️ 高額な年額プラン限定が多い</td>
+                <td>❌ 非対応</td>
+              </tr>
+              <tr>
+                <td>サービス終了リスク・プライバシー</td>
+                <td class="col-slippact">✅ 完全端末内SQLCipher暗号化で消滅ゼロ</td>
+                <td>⚠️ 写真一覧に平文で混在し見られやすい</td>
+                <td>❌ 運営終了でクラウド上の保証書が消失</td>
+                <td>❌ 購買履歴を外部サーバーへ預ける不安</td>
+              </tr>
+              <tr>
+                <td>料金体系</td>
+                <td class="col-slippact"><strong>15件まで永久無料</strong> または <strong>¥1,400 買い切り</strong></td>
+                <td>無料</td>
+                <td>年額 ¥3,000〜¥6,000 の継続課金</td>
+                <td>年額 ¥7,000〜¥20,000 の継続課金</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>サブスク解約忘れを防ぐために、毎月サブスクを払う必要はありません。</h2>
+          <p>通販の返品を1回間に合わせるか、無料トライアルの年額課金を1件防ぐだけで、買い切り価格の何倍もの元が取れます。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="plan-pill">永久無料・広告ゼロ</span>
+            <h3>SlipPact 無料プラン</h3>
+            <div class="price-tag">¥0</div>
+            <div class="price-note">アカウント登録不要・口座連携不要・広告なし</div>
+            <ul class="check-list">
+              <li><span><strong>15件までの完全なレシート・保証書・トライアル管理</strong></span></li>
+              <li><span><strong>回数無制限の端末内オフラインOCR</strong>・PDF取込・共有シート連携</span></li>
+              <li><span><strong>SQLCipher AES-256 暗号化金庫</strong>・生体認証ロック・多段階期限通知</span></li>
+              <li><span>A4保証修理・サポート申請書PDF出力（プレビュー透かし入り）</span></li>
+              <li><span>暗号化 <code>.slippactbak</code> バックアップ出力＆超過分も欠けない完全復元</span></li>
+            </ul>
+          </div>
+          <div class="card card-highlight">
+            <span class="plan-pill">★ 一度きりの購入・永久解放</span>
+            <h3>SlipPact Pro 買い切り版</h3>
+            <div class="price-tag">¥1,400 <small>買い切り（$8.99 USD）</small></div>
+            <div class="price-note">非消耗型アイテム（com.chris.slippact.pro.lifetime）・自動更新課金なし</div>
+            <ul class="check-list">
+              <li><span><strong>無制限のレシート・保証書・返品期限・サブスク保管容量</strong></span></li>
+              <li><span><strong>透かしなし正式 A4 保証修理・サポート申請書 PDF 出力</strong>（1〜2ページ対応）</span></li>
+              <li><span><strong>保護中の保証総額＆防いだ損失額の節約レポート</strong> 全機能解放</span></li>
+              <li><span><strong>通知タイミングのカスタム日数設定</strong> ＆ 延長保証・製品登録管理</span></li>
+              <li><span>機種変更時も同一Apple IDでいつでも無料で「購入を復元」可能</span></li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844417615" target="_blank" rel="noopener noreferrer">
+                <span>App Store でダウンロード</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sovereignty-banner" id="privacy">
+          🛡️ <strong>既存データを人質に取らない「ソフトリミット保証」</strong>：無料プランのまま15件を超える <code>.slippactbak</code> バックアップを復元した場合も、<strong>1件も切り捨てず100%データベースへ復元</strong>されます。また15件到達後も、既存レシートの閲覧・拡大・シリアル番号コピー・期限通知・バックアップ出力は<strong>永久に制限なく利用可能</strong>です。詳細は <a href="./privacy.html">プライバシーポリシー</a>・<a href="./support.html" id="faq">サポート＆よくある質問</a>・<a href="./terms.html">利用規約</a> をご覧ください。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="android-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="android-modal-heading" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="brand-badge">Android・Google Play 先行案内</span>
+          <h3 id="android-modal-heading" class="modal-title">SlipPact Android版 公開準備中</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-android-modal aria-label="閉じる">×</button>
+      </div>
+      <p class="modal-lead">
+        同一のKMP期限計算エンジンとSQLCipher 4.6.1暗号化を採用し、通信権限（INTERNET）ゼロで動作するSlipPact Android版は現在Google Play公開準備中です。先行テスト通知をご希望の方はサポート窓口よりお知らせください。
+      </p>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="modal-step-tag">登録不要・メールで簡単連絡</div>
+          <h4>Android版の公開通知を受け取る</h4>
+          <p>下のボタンからサポートページへ移動し、メールにてお気軽にお知らせください。</p>
+          <a class="btn btn-primary" href="./support.html">サポート窓口へ進む →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 SlipPact 保証書・レシート・更新管理保管庫・無断転載を禁じます。</div>
+      <div class="footer-links">
+        <a href="./index.html">ホーム</a>
+        <a href="./support.html">サポート＆よくある質問</a>
+        <a href="./privacy.html">プライバシーポリシー</a>
+        <a href="./terms.html">利用規約</a>
+        <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">公開フィードバック</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,40 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="privacy" data-page-lang="en" data-root-gateway="true">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlipPact Privacy Policy</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>SlipPact - Privacy Policy (100% Offline, Hardware SQLCipher, Zero Data Collection)</title>
+  <meta name="description" content="Official SlipPact Privacy Policy for iOS and Android: zero cloud servers, zero bank or Plaid links, zero personal data collection, SQLCipher AES-256 hardware encryption, and zero Android INTERNET permission.">
+  <link rel="canonical" href="https://aomeios.github.io/slippact-support/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/slippact-support/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/slippact-support/privacy.html">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-<div class="wrap">
-<div class="brand-row">
-<span class="shield">SP</span>
-<div>
-<h1>SlipPact Privacy Policy</h1>
-<p>100 percent offline SQLCipher vault. Zero data collection or sharing.</p>
-</div>
-</div>
-</div>
-</header>
-<main class="wrap">
-<section class="panel">
-<h2>Select your language</h2>
-<div class="card-grid">
-<a class="card" href="en/privacy.html"><span class="card-title">English</span><span class="card-sub">Read Privacy Policy in English</span></a>
-<a class="card" href="zh/privacy.html"><span class="card-title">Traditional Chinese (TW)</span><span class="card-sub">Read Privacy Policy in Traditional Chinese</span></a>
-<a class="card" href="ja/privacy.html"><span class="card-title">Japanese (JP)</span><span class="card-sub">Read Privacy Policy in Japanese</span></a>
-</div>
-<p>Direct contact: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</section>
-</main>
-<footer class="site-footer">
-<div class="wrap">
-<p><a href="index.html">Home</a> | <a href="support.html">Support</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a></p>
-<p>Support: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</div>
-</footer>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon.png" alt="SlipPact Icon">
+        <span>SlipPact</span>
+        <span class="brand-badge">Privacy Policy</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#engine">4-Pillar Vault</a>
+        <a href="./index.html#compare">Why SlipPact</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html" class="active">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="./zh/privacy.html" class="lang-btn" data-set-lang="zh">Traditional Chinese</a>
+        <a href="./en/privacy.html" class="lang-btn active" data-set-lang="en">English</a>
+        <a href="./ja/privacy.html" class="lang-btn" data-set-lang="ja">Japanese</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>SlipPact Privacy Policy</h1>
+        <p>Last Updated: 2026-12-08 - Applies to SlipPact (iOS &amp; Android, Bundle ID <code>com.chris.slippact</code>)</p>
+      </div>
+      <article class="prose">
+        <h2>1. 100% On-Device Architecture &amp; Zero Data Collection</h2>
+        <p>SlipPact is built as a strictly offline personal receipt, return-window, warranty, and trial-renewal vault. <strong>We do not require user accounts, never connect to bank or Plaid APIs, operate zero cloud databases, and embed zero advertising, analytics, or tracking SDKs (this website likewise uses zero tracking cookies and zero external scripts).</strong></p>
+        <ul>
+          <li><strong>Zero Personal Data Collected:</strong> We never collect, transmit, access, or sell your receipts, purchase history, merchant names, serial numbers, photos, location, or device identifiers.</li>
+          <li><strong>iOS Privacy Manifest:</strong> Both the main app and Share Extension include <code>PrivacyInfo.xcprivacy</code> declaring <code>NSPrivacyTracking = false</code> and zero collected data types, accessing only local app/App Group storage (<code>group.com.chris.slippact</code>, excluded from plaintext cloud backups via <code>NSURLIsExcludedFromBackupKey = true</code>).</li>
+          <li><strong>Android Air-Gapped Manifest:</strong> The Android app declares <strong>zero <code>android.permission.INTERNET</code> permission</strong> and sets <code>android:allowBackup="false"</code> to block plaintext automatic cloud extraction.</li>
+        </ul>
+
+        <h2>2. Hardware-Backed Encryption &amp; On-Device OCR</h2>
+        <ul>
+          <li><strong>SQLCipher AES-256 Vault:</strong> All database records and attachment files are encrypted locally on your device using a 32-byte <code>DeviceSecret</code> sealed inside iOS Keychain / Android Hardware Keystore.</li>
+          <li><strong>100% On-Device OCR:</strong> Receipt text recognition and invoice QR decoding execute strictly on-device via Apple <code>Vision</code> (iOS) and bundled offline text recognition (Android) after downsampling images to 2048px.</li>
+          <li><strong>Portable Encrypted Cold Backups:</strong> User-initiated <code>.slippactbak</code> files are encrypted locally with <code>PBKDF2-HMAC-SHA256</code> (1,200,000 iterations) and <code>AES-256-GCM</code> authenticated headers. We never possess your backup password.</li>
+        </ul>
+
+        <h2>3. System Permissions</h2>
+        <ul>
+          <li><strong>Camera &amp; User-Selected Files:</strong> Used solely when you scan paper receipts/QR codes or choose photos/PDFs to import into your local vault.</li>
+          <li><strong>Biometrics (Face ID / Touch ID / BiometricPrompt):</strong> Used optionally on-device to unlock your local vault quickly; biometric templates never leave the OS Secure Enclave / Keystore.</li>
+          <li><strong>Local Notifications:</strong> Scheduled strictly on-device to deliver return, warranty, registration, and trial-cancellation deadline reminders.</li>
+        </ul>
+
+        <h2>4. In-App Purchases, Data Deletion &amp; Contact</h2>
+        <ul>
+          <li><code>SlipPact Pro Lifetime</code> (<code>com.chris.slippact.pro.lifetime</code>) transactions are processed directly by Apple App Store (<code>StoreKit 2</code>) and Google Play Billing. SlipPact never receives your payment card details.</li>
+          <li>Deleting records in-app or uninstalling SlipPact permanently erases the encrypted sandbox vault and device keys from your phone. Any <code>.slippactbak</code> files or A4 PDFs you explicitly exported remain under your control.</li>
+          <li><strong>Support Center:</strong> <a href="./support.html">Visit SlipPact Support &amp; FAQ</a></li>
+          <li><strong>Privacy &amp; Support Email:</strong> <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 SlipPact Warranty &amp; Receipt Vault. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

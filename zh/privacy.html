@@ -1,68 +1,95 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-page="privacy" data-page-lang="zh">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlipPact 隱私權政策 - 繁體中文</title>
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>SlipPact — 隱私權政策（100% 本機離線、SQLCipher 加密、零資料收集）</title>
+  <meta name="description" content="SlipPact 官方隱私權政策：零雲端伺服器、零網銀串接、零個人資料收集、SQLCipher AES-256 硬體金鑰加密與 Android 零網路權限承諾。">
+  <link rel="canonical" href="https://aomeios.github.io/slippact-support/zh/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/slippact-support/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/slippact-support/privacy.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-<div class="wrap">
-<div class="brand-row">
-<span class="shield">SP</span>
-<div>
-<h1>SlipPact 隱私權政策</h1>
-<p>百分之百本機儲存。零收集、零分享、零雲端伺服器。</p>
-</div>
-</div>
-<nav class="lang-switch" aria-label="語言切換">
-<a href="../zh/index.html">繁體中文</a> | <a href="../en/index.html">英文版 (EN)</a> | <a href="../ja/index.html">日文版 (JA)</a>
-</nav>
-</div>
-</header>
-<main class="wrap">
-<section class="panel">
-<h2>核心承諾</h2>
-<p>零雲端伺服器、零銀行串接、零網路權限、零資料收集或分享。你的統一發票與保固卡資料除非你自行匯出，否則永不離開裝置。</p>
-</section>
-<section class="panel">
-<h2>一、我們收集什麼</h2>
-<p>什麼都不收集。SlipPact 不收集個人資料、使用分析、廣告識別碼或定位資訊。本站亦無任何追蹤程式，鑑賞期提醒全部於本機排程觸發。</p>
-</section>
-<section class="panel">
-<h2>二、本機儲存方式</h2>
-<ul class="tight">
-<li>所有憑證存放於裝置中的 SQLCipher 保固保險庫，全庫 AES-256 加密，金鑰封存於硬體金鑰庫。</li>
-<li>系統自動備份維持關閉，收據照片先縮圖至長邊二千零四十八像素再加密儲存。</li>
-<li>加密備份檔案僅於你主動點選匯出時產生，以你自設的密碼保護，換機移轉可完整還原。</li>
-</ul>
-</section>
-<section class="panel">
-<h2>三、網路與第三方</h2>
-<ul class="tight">
-<li>應用程式不宣告網路權限，飛航模式完整可用，不上傳雲端，不串接銀行帳戶。</li>
-<li>無崩潰回傳、無廣告追蹤、無外部字型或第三方腳本。</li>
-<li>內購僅透過系統商店結帳流程完成一次買斷 NT$ 290，購買資格封存於裝置之中，離線依然有效。</li>
-</ul>
-</section>
-<section class="panel">
-<h2>四、你的掌控權</h2>
-<p>你可以隨時檢視、匯出或刪除任何憑證，刪除憑證會同步清除關聯附件。移除應用程式即會清除本機保固保險庫。</p>
-</section>
-<section class="panel">
-<h2>五、聯絡方式</h2>
-<p>隱私問題歡迎來信：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-<p class="meta">最後更新日期：2026-12-05。本頁為純靜態頁面，不收集任何資料。</p>
-<p><a href="index.html">回到繁體中文支援首頁</a> | <a href="support.html">客服支援</a> | <a href="privacy.html">隱私權政策</a> | <a href="terms.html">使用條款</a> | <a href="../index.html">語系入口</a></p>
-</section>
-</main>
-<footer class="site-footer">
-<div class="wrap">
-<p><a href="index.html">繁體中文支援首頁</a> | <a href="support.html">客服支援</a> | <a href="privacy.html">隱私權政策</a> | <a href="terms.html">使用條款</a> | <a href="../index.html">語系入口</a></p>
-<p>客服信箱：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</div>
-</footer>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="SlipPact 圖示">
+        <span>SlipPact</span>
+        <span class="brand-badge">隱私權政策</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">產品首頁</a>
+        <a href="./index.html#engine">四層保險庫架構</a>
+        <a href="./index.html#compare">差異比較</a>
+        <a href="./index.html#pricing">方案定價</a>
+        <a href="./support.html">技術支援</a>
+        <a href="./privacy.html" class="active">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="語言切換">
+        <a href="./privacy.html" class="lang-btn active" data-set-lang="zh">繁體中文</a>
+        <a href="../en/privacy.html" class="lang-btn" data-set-lang="en">英文</a>
+        <a href="../ja/privacy.html" class="lang-btn" data-set-lang="ja">日文</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>SlipPact 隱私權政策</h1>
+        <p>最後更新日期：2026-12-08 ‧ 適用於 SlipPact（iOS 與 Android 雙平台，套件識別碼 <code>com.chris.slippact</code>）</p>
+      </div>
+      <article class="prose">
+        <h2>一、100% 本機離線架構與零資料收集承諾</h2>
+        <p>SlipPact 為嚴格本機離線運作的個人收據、網購鑑賞期、3C 家電保固卡與免費試用續約防損保險庫。<strong>我們不要求註冊任何帳號、絕不串接網銀或 Plaid 金融介面、不架設任何接收用戶資料的雲端伺服器，且零植入任何第三方廣告、數據分析或行為追蹤套件（本官方網站亦零追蹤 Cookie、零外部腳本）。</strong></p>
+        <ul>
+          <li><strong>零收集個人與消費資料：</strong>我們絕不收集、上傳、讀取或出售您的統一發票、購買金額、商家名稱、機身序號、照片、地理位置或裝置識別碼。</li>
+          <li><strong>iOS 隱私資訊清單（Privacy Manifest）：</strong>主程式與分享擴充（Share Extension）皆內建 <code>PrivacyInfo.xcprivacy</code>，明確宣告 <code>NSPrivacyTracking = false</code> 與零資料收集，且本機加密資料庫與 App Group 佇列目錄（<code>group.com.chris.slippact</code>）全面設定 <code>NSURLIsExcludedFromBackupKey = true</code> 排除系統明文自動備份。</li>
+          <li><strong>Android 物理級斷網隔離：</strong>Android 版於 <code>AndroidManifest.xml</code> 預設<strong>不宣告 <code>android.permission.INTERNET</code> 網路權限</strong>，並強制設定 <code>android:allowBackup="false"</code> 阻絕明文雲端擷取。</li>
+        </ul>
+
+        <h2>二、晶片級 SQLCipher 雙層加密與裝置端離線辨識</h2>
+        <ul>
+          <li><strong>SQLCipher AES-256 全庫加密：</strong>所有憑證紀錄與收據附件皆於您的裝置本機加密儲存，32-byte 裝置主金鑰（<code>DeviceSecret</code>）由 iOS Keychain／Android 硬體 Keystore 晶片保護。</li>
+          <li><strong>100% 裝置端離線 OCR 與 QR 解碼：</strong>所有收據文字辨識與台灣統一發票 QR 解碼皆先於本機縮圖至 2048px 後，透過 Apple <code>Vision</code> 或本機離線辨識模型完成，影像絕不離開您的手機。</li>
+          <li><strong>可攜式強加密冷備份：</strong>當您主動匯出 <code>.slippactbak</code> 備份檔時，系統於本機採用 <code>PBKDF2-HMAC-SHA256</code>（1,200,000 次迭代）與 <code>AES-256-GCM</code> 驗證標頭加密；備份密碼僅由您本人知悉。</li>
+        </ul>
+
+        <h2>三、系統權限最小化原則</h2>
+        <ul>
+          <li><strong>相機與檔案選取：</strong>僅在您主動拍攝紙本發票／保固卡或選取相簿圖片／PDF 匯入本機保險庫時使用。</li>
+          <li><strong>生物辨識（Face ID / Touch ID / 指紋辨識）：</strong>僅供選配開啟本機快速解鎖，生物特徵由作業系統安全晶片獨立驗證，SlipPact 絕不存取原始特徵值。</li>
+          <li><strong>本地推播通知：</strong>100% 於本機排程網購鑑賞期、保固到期、官網登錄與試用退訂提醒。</li>
+        </ul>
+
+        <h2>四、單次買斷交易、資料刪除與聯絡窗口</h2>
+        <ul>
+          <li><code>SlipPact Pro 永久專業版</code>（<code>com.chris.slippact.pro.lifetime</code>，參考定價 <code>NT$ 290</code>／<code>$8.99 USD</code>）付款與收據簽章驗證皆由 Apple App Store（<code>StoreKit 2</code>）與 Google Play Billing 系統直接處理，我們絕不經手您的信用卡資訊。</li>
+          <li>於 App 內刪除憑證或自裝置解除安裝 SlipPact，即永久清除本機沙盒內之加密資料庫與金鑰；您先前自行匯出保存於外部資料夾的 <code>.slippactbak</code> 備份檔或 A4 PDF 則完全由您自主掌控。</li>
+          <li><strong>技術支援中心：</strong><a href="./support.html">前往 SlipPact 技術支援與常見問題</a></li>
+          <li><strong>隱私與客服聯絡信箱：</strong><a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 SlipPact 保固收據與退貨續約管家 ‧ 保留一切權利。</div>
+      <div class="footer-links">
+        <a href="./index.html">首頁</a>
+        <a href="./support.html">技術支援與常見問題</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+        <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">公開問題回報區</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

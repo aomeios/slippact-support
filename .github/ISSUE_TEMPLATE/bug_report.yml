@@ -1,0 +1,19 @@
+name: Bug Report or Receipt Format Feedback
+description: Report an issue or suggest a regional receipt OCR pattern (never attach unmasked private receipts or backup passwords)
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: Platform, OS & Device
+      placeholder: "e.g., iOS 26.2 on iPhone 16 Pro / SlipPact 1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps to Reproduce or Suggestion
+      description: "Please do NOT attach your .slippactbak password or unmasked personal receipts."
+    validations:
+      required: true

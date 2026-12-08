@@ -1,73 +1,333 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-page="index" data-page-lang="zh">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlipPact 官方支援 - 繁體中文</title>
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>SlipPact — 截圖分享 3 秒入庫的本機離線收據保固、網購鑑賞期與試用防扣款保險庫</title>
+  <meta name="description" content="SlipPact 是 100% 本機離線的統一發票與收據掃描、網購鑑賞期退貨提醒、3C 家電保固卡與免費試用自動續約防扣款管家。支援 SQLCipher 硬體級雙層加密、一鍵匯出 A4 出保憑證 PDF、免連網銀與 NT$ 290 終身買斷。">
+  <link rel="canonical" href="https://aomeios.github.io/slippact-support/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/slippact-support/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/slippact-support/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-<div class="wrap">
-<div class="brand-row">
-<span class="shield">SP</span>
-<div>
-<h1>SlipPact 官方支援</h1>
-<p>百分之百本機離線收據保險庫：鑑賞期、保固卡與試用期續約三合一防損。</p>
-</div>
-</div>
-<nav class="lang-switch" aria-label="語言切換">
-<a href="../zh/index.html">繁體中文</a> | <a href="../en/index.html">英文版 (EN)</a> | <a href="../ja/index.html">日文版 (JA)</a>
-</nav>
-</div>
-</header>
-<main class="wrap">
-<section class="panel">
-<h2>三合一防損守護</h2>
-<p>SlipPact 將每一張購買憑證完整保留在你的裝置之中，並在到期前主動提醒：</p>
-<ul class="tight">
-<li><strong>網購鑑賞期：</strong>到期前四十八小時、二十四小時與當日晨間三段提醒，避免錯過退貨時限。</li>
-<li><strong>保固卡保險庫：</strong>家電保固卡於屆滿前三十天與七天主動健檢提醒，出保維修有憑有據。</li>
-<li><strong>試用期續約：</strong>扣款前七十二小時與二十四小時攔截提醒，避免忘記取消而被扣款。</li>
-</ul>
-</section>
-<section class="panel">
-<h2>核心特色</h2>
-<ul class="tight">
-<li><strong>系統分享單三秒快速入庫：</strong>從相機、相簿或購物應用程式分享統一發票照片，三秒完成商家、購買日期、金額、發票號碼與載具自動預填。</li>
-<li><strong>單頁 A4 出保憑證：</strong>一鍵匯出乾淨清楚的單頁 A4 維修索賠憑證，內含縮圖、保固期間、序號與購買證明。</li>
-<li><strong>SQLCipher 硬體級雙層加密：</strong>全庫採用 SQLCipher AES-256 加密，金鑰封存於系統硬體金鑰庫，照片一律先縮圖至長邊二千零四十八像素再辨識入庫。</li>
-<li><strong>十五筆免費軟性限制：</strong>前十五筆完整免費，檢視、縮放、搜尋、提醒與備份匯出全部暢通。正式版為一次買斷 <code class="pill">NT$ 290</code>，超額匯入完整寫入不截斷，舊資料永遠不鎖庫。</li>
-<li><strong>加密冷備份：</strong>可攜式 <code class="pill">.slippactbak</code> 加密備份檔案，自設密碼保護，換機移轉完整還原，詳見常見問題。</li>
-</ul>
-</section>
-<section class="panel">
-<h2>常見問題</h2>
-<dl class="faq">
-<dt>問一：沒有網路可以使用嗎？</dt>
-<dd>可以。SlipPact 完整支援飛航模式離線運作，不宣告網路權限，不上傳雲端，不串接銀行帳戶。</dd>
-<dt>問二：換機如何移轉資料？</dt>
-<dd>先在舊手機匯出加密備份檔案並記住密碼，將檔案複製到新手機後匯入並輸入相同密碼，所有憑證完整還原，統一發票與載具資訊完整保留。</dd>
-<dt>問三：免費版十五筆之後會鎖住嗎？</dt>
-<dd>不會。舊有收據檢視、縮放、序號複製、到期提醒與備份匯出全部暢通，僅於新增第十六筆或匯出無浮水印正式 A4 憑證時，才會溫和引導一次買斷 NT$ 290。</dd>
-<dt>問四：資料儲存在哪裡？</dt>
-<dd>僅儲存於你的裝置中的 SQLCipher 保固保險庫，零收集零分享，完整說明請見<a href="privacy.html">隱私權政策</a>。</dd>
-<dt>問五：照片太大會當機嗎？</dt>
-<dd>不會。每一張照片進入辨識與加密前，一律先等比縮小至長邊二千零四十八像素，千萬像素照片也不會造成記憶體不足。</dd>
-</dl>
-</section>
-<section class="panel">
-<h2>聯絡我們</h2>
-<p>備份還原、換機移轉或購買問題，歡迎來信：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-<p>完整隱私承諾請見<a href="privacy.html">隱私權政策</a>。</p>
-</section>
-</main>
-<footer class="site-footer">
-<div class="wrap">
-<p><a href="privacy.html">隱私權政策</a> | <a href="support.html">客服支援</a> | <a href="privacy.html">隱私權政策</a> | <a href="terms.html">使用條款</a> | <a href="../index.html">語系入口</a></p>
-<p>客服信箱：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</div>
-</footer>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="SlipPact 圖示">
+        <span>SlipPact</span>
+        <span class="brand-badge">100% 離線加密</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">產品首頁</a>
+        <a href="#engine">四層保險庫架構</a>
+        <a href="#compare">差異比較</a>
+        <a href="#pricing">方案定價</a>
+        <a href="./support.html">技術支援</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="語言切換">
+        <a href="./index.html" class="lang-btn active" data-set-lang="zh">繁體中文</a>
+        <a href="../en/index.html" class="lang-btn" data-set-lang="en">英文</a>
+        <a href="../ja/index.html" class="lang-btn" data-set-lang="ja">日文</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img src="../assets/icon.png" alt="SlipPact 標誌" class="hero-icon">
+        <div>
+          <span class="eyebrow">🛡️ SQLCipher 硬體雙層加密 ‧ 分享單 3 秒離線辨識 ‧ NT$ 290 一次買斷零訂閱</span>
+        </div>
+        <h1>截圖分享 3 秒閃電入庫，<br><span class="accent-text">網購鑑賞期、3C 保固卡與試用續約不再白白賠錢</span></h1>
+        <p class="hero-sub">
+          熱感應發票半年褪成全白、LINE Keep 與雲端盤點服務說關就關、訂閱追蹤工具還要綁定網銀帳密？SlipPact 讓每一張購買收據、統一發票與家電保固卡 100% 加密保存在你的手機本機，到期前精準主動攔截金錢損失。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6844417615" target="_blank" rel="noopener noreferrer">
+            <span>App Store 立即下載（iOS）</span>
+          </a>
+          <a class="btn btn-play" href="#android-early-access" data-open-android-modal>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+              <path d="M4.5 3.4c-.3.32-.5.8-.5 1.4v14.4c0 .6.2 1.08.5 1.4l.08.07L13.1 12.1v-.2L4.58 3.33l-.08.07z" fill="#34d399"/>
+              <path d="M15.94 14.95l-2.84-2.85v-.2l2.84-2.85.07.04 3.36 1.91c.96.54.96 1.43 0 1.98l-3.36 1.91-.07.06z" fill="#fbbf24"/>
+              <path d="M16.01 14.89L13.1 12 4.5 20.6c.32.34.84.38 1.44.04l10.07-5.75z" fill="#f43f5e"/>
+              <path d="M16.01 9.11L5.94 3.36C5.34 3.02 4.82 3.06 4.5 3.4L13.1 12l2.91-2.89z" fill="#38bdf8"/>
+            </svg>
+            <span>Google Play 取得（Android）</span>
+            <span class="btn-badge">即將開放</span>
+          </a>
+          <a class="btn btn-outline" href="./support.html">
+            <span>技術支援與常見問題 →</span>
+          </a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-pill">
+            <strong>分享單 3 秒離線入庫</strong>
+            <span>自動辨識商家、民國／西元日期、金額、訂單號與台灣統一發票雙 QR</span>
+          </div>
+          <div class="trust-pill">
+            <strong>三合一多段到期防損</strong>
+            <span>網購鑑賞期（48h/24h/當日）、家電保固（30d/7d）與試用續約（72h/24h）</span>
+          </div>
+          <div class="trust-pill">
+            <strong>一鍵 A4 出保憑證 PDF</strong>
+            <span>同頁整合高清增晰發票、保固期間與 S/N 機身序號，客服一次收齊</span>
+          </div>
+          <div class="trust-pill">
+            <strong>NT$ 290 終身一次買斷</strong>
+            <span>免費版永久含 15 筆完整額度；免註冊、零廣告、超額還原零鎖庫</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <h2>專為雙 11 開箱、家電出保與退訂攔截打造的深海保險庫</h2>
+          <p>從網購結帳截圖到門市維修櫃檯出示，全程飛航模式零連網即可 3 秒流暢完成。</p>
+        </div>
+        <div class="showcase-grid">
+          <div class="device-card">
+            <img src="../assets/screen-ingest-zh.jpg" width="660" height="1434" alt="SlipPact 系統分享單 3 秒離線 OCR 與統一發票雙 QR 入庫" loading="lazy">
+            <h3>系統分享單 3 秒辨識建檔</h3>
+            <p>從相簿、相機或網購 App 直接分享截圖或 PDF 發票，本機離線 OCR 自動預填欄位，點選一顆期限膠囊立即排好提醒。</p>
+          </div>
+          <div class="device-card">
+            <img src="../assets/screen-vault-zh.jpg" width="660" height="1434" alt="SlipPact 三合一網購鑑賞期、3C 保固卡與試用防扣款總覽" loading="lazy">
+            <h3>三合一到期倒數與防損戰報</h3>
+            <p>同時掌握超商取貨起算鑑賞期、原廠官網登錄延長保固期限與年費試用退訂日，即時統計累積守護資產總額。</p>
+          </div>
+          <div class="device-card">
+            <img src="../assets/screen-claim-zh.jpg" width="660" height="1434" alt="SlipPact 單頁 A4 維修出保憑證 PDF 與門市櫃檯出示模式" loading="lazy">
+            <h3>單頁 A4 出保 PDF 與門市出示卡</h3>
+            <p>單筆最多封存 6 張證據圖（發票、店章保固卡、機身序號貼紙），一鍵產出專業 A4 送修單或全螢幕高亮度門市報修卡。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>徹底終結日常消費與保固管理的六大破財痛點</h2>
+          <p>丟在手機相簿永遠不會主動提醒、複雜資產表填到第 3 筆就放棄、放雲端又怕平台停服一夕歸零。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🧾</div>
+            <h3>痛點一：熱感應發票半年褪成白紙</h3>
+            <p>內建「熱感應黑白高對比增晰」濾鏡，支援匯入本機多頁 PDF 電子發票與最多 6 格憑證照片，從此放心斷捨離紙盒與紙本單據。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>痛點二：傳統盤點 App 填表五分鐘太累</h3>
+            <p>打通系統級 Share Sheet、台灣紙本電子發票雙 QR 離線 Big5 解碼與 OCR 候選詞膠囊點選填入，冷啟動至建檔不超過 3 次點擊。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>痛點三：網購鑑賞期與官網登錄漏算</h3>
+            <p>支援以「實際到貨／超商取貨日」精準起算 7 天或 14 天鑑賞期，並獨立追蹤購買後 14／30／90 天原廠官網登錄延保截止日。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔔</div>
+            <h3>痛點四：免費試用忘記退訂被扣整年年費</h3>
+            <p>支援自訂 09:00、12:30 或下班黃金時段 20:30 推播，於回前景、跨時區與重開機自動執行冪等對帳重排，並可一鍵跳轉退訂網址。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🖨️</div>
+            <h3>痛點五：送修出保時客服索討多張證明</h3>
+            <p>一鍵排版輸出 A4 維修索賠憑證 PDF（含購買明細、型號、S/N 序號、保固起訖日與退貨寄件單號），亦支援櫃檯大字全螢幕出示。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>痛點六：拒綁網銀帳密與雲端倒閉風險</h3>
+            <p>Android 版預設零宣告 INTERNET 網路權限，雙平台採硬體金鑰庫封裝 SQLCipher AES-256 全庫加密與 .slippactbak 冷備份。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="arch-box">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <h2>四層本機防損與晶片級 SQLCipher 加密架構</h2>
+            <p>從千萬畫素原圖壓縮、三語離線收據解析、純曆法到期排程到 AES-256 加密寫盤，100% 於手機本機毫秒級完成。</p>
+          </div>
+          <div class="engine-steps">
+            <div class="engine-step">
+              <div class="step-num">第一層 ‧ 零閃退取像</div>
+              <h4>2048px 縮圖與離線 OCR</h4>
+              <p>原圖先於背景安全等比縮至長邊 2048px（&lt; 350 KB）徹底杜絕記憶體溢位，再經裝置端離線辨識台灣民國年、統一發票與載具。</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">第二層 ‧ 純曆法排程</div>
+              <h4>DeadlineScheduleEngine</h4>
+              <p>以純日曆日期計算鑑賞期、保固卡、登錄期限與週期續約多段提醒，跨時區出國與系統時間調整皆自動冪等補償不漏發。</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">第三層 ‧ 舉證標準化</div>
+              <h4>A4 出保 PDF 與櫃檯卡</h4>
+              <p>透過原生離線 PDF 引擎將多張收據保固章與機身序號排版為標準 A4 單據，列印裝箱或寄送原廠客服一次過關。</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">第四層 ‧ 晶片級金庫</div>
+              <h4>SQLCipher 與加密冷備份</h4>
+              <p>以 Keychain／Keystore 保護 32-byte 主金鑰；換機備份採 PBKDF2-HMAC-SHA256（120 萬次迭代）＋ AES-256-GCM 防竄改封裝。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>為什麼網購族、家電控與極簡生活者選擇 SlipPact？</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>核心比較維度</th>
+                <th class="col-slippact">SlipPact</th>
+                <th>手機相簿／備忘錄</th>
+                <th>雲端居家資產盤點 App</th>
+                <th>綁銀行卡訂閱管理 App</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>建檔速度與操作摩擦</td>
+                <td class="col-slippact">✅ 分享單 3 秒入庫＋離線 OCR／發票 QR</td>
+                <td>⚠️ 拍照快，但淹沒於數千張照片難搜尋</td>
+                <td>❌ 手動填十幾個欄位耗時 5 分鐘易放棄</td>
+                <td>❌ 強制要求串接網銀或信用卡帳密</td>
+              </tr>
+              <tr>
+                <td>鑑賞期＋保固＋試用三合一提醒</td>
+                <td class="col-slippact">✅ 三大防損場景多段主動推播全涵蓋</td>
+                <td>❌ 零自動提醒，想起來時早已過期</td>
+                <td>⚠️ 偏重靜態家電盤點，缺乏退貨與退訂攔截</td>
+                <td>❌ 僅管扣款訂閱，不管網購鑑賞期與 3C 保固</td>
+              </tr>
+              <tr>
+                <td>單頁 A4 出保 PDF 與門市出示卡</td>
+                <td class="col-slippact">✅ 一鍵匯出高清增晰 A4 憑證＋序號複製</td>
+                <td>❌ 截圖零散、熱感應紙褪色無從舉證</td>
+                <td>⚠️ 多需購買昂貴年費訂閱才開放匯出</td>
+                <td>❌ 不支援維修出保單據</td>
+              </tr>
+              <tr>
+                <td>雲端停服風險與隱私安全</td>
+                <td class="col-slippact">✅ 100% 本機 SQLCipher 加密，零停服清庫風險</td>
+                <td>⚠️ 明文混在相簿，借人看手機易曝光消費</td>
+                <td>❌ 廠商雲端倒閉停服即面臨資料清空斷層</td>
+                <td>❌ 消費明細集中於第三方伺服器風險高</td>
+              </tr>
+              <tr>
+                <td>收費與誠信承諾</td>
+                <td class="col-slippact"><strong>15 筆永久免費</strong> 或 <strong>NT$ 290 一次買斷</strong></td>
+                <td>免費</td>
+                <td>每年約 NT$ 650～1,300 持續訂閱</td>
+                <td>每年約 NT$ 1,500～4,500 高額訂閱</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>別再為了「防忘記退訂」而多付一筆月費訂閱！</h2>
+          <p>一生只要幫你準時退掉 1 件網購瑕疵品，或攔截 1 筆忘記取消的軟體年費，立刻創造 4～10 倍正報酬回本。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="plan-pill">永久免費 ‧ 零廣告</span>
+            <h3>SlipPact 免費基礎版</h3>
+            <div class="price-tag">NT$ 0</div>
+            <div class="price-note">免註冊帳號 ‧ 免綁信用卡 ‧ 永久無廣告</div>
+            <ul class="check-list">
+              <li><span>完整開放 <strong>15 筆購買與試用憑證額度</strong>（含活躍與歷史結案）</span></li>
+              <li><span><strong>無限次本機離線 OCR</strong>、統一發票雙 QR 掃描與 PDF 匯入</span></li>
+              <li><span>完整 <strong>SQLCipher 硬體級加密</strong>、Face ID 生物辨識鎖與多段到期推播</span></li>
+              <li><span>單頁 A4 出保憑證 PDF 匯出（含輕微預覽浮水印）</span></li>
+              <li><span>完整 <code>.slippactbak</code> 強加密冷備份匯出與超額零截斷還原</span></li>
+            </ul>
+          </div>
+          <div class="card card-highlight">
+            <span class="plan-pill">★ 單次買斷 ‧ 終身擁有</span>
+            <h3>SlipPact Pro 永久專業版</h3>
+            <div class="price-tag">NT$ 290 <small>一次買斷（$8.99 USD）</small></div>
+            <div class="price-note">單一非消耗型買斷（SKU：com.chris.slippact.pro.lifetime） ‧ 零自動續訂扣款</div>
+            <ul class="check-list">
+              <li><span>解鎖 <strong>無限筆數收據、網購鑑賞期、家電保固與試用續約容量</strong></span></li>
+              <li><span>解鎖 <strong>無浮水印正式 A4 維修出保／退貨憑證 PDF</strong>（支援單頁與雙頁附件包）</span></li>
+              <li><span>解鎖 <strong>完整守護保固總額與已攔截損失防損戰報</strong> 統計儀表盤</span></li>
+              <li><span>支援 <strong>自訂多段提前提醒天數</strong> 與延長保固／原廠登錄進階管理</span></li>
+              <li><span>支援同一商店帳號換機一鍵免費「恢復購買」</span></li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844417615" target="_blank" rel="noopener noreferrer">
+                <span>前往 App Store 立即下載</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sovereignty-banner" id="privacy">
+          🛡️ <strong>「軟性限制零資料勒索」誠信鐵則</strong>：免費版匯入超過 15 筆之 <code>.slippactbak</code> 加密備份檔時，<strong>100% 完整寫入資料庫絕不截斷</strong>；當筆數達 15 筆且未買斷 Pro 時，所有既有收據檢視、原圖縮放、S/N 序號複製、到期推播與備份匯出 <strong>100% 永久暢通絕不鎖庫</strong>。詳見 <a href="./privacy.html">隱私權政策</a>、<a href="./support.html" id="faq">技術支援與常見問題</a> 與 <a href="./terms.html">使用條款</a>。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="android-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="android-modal-heading" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="brand-badge">Android ‧ Google Play 搶先體驗</span>
+          <h3 id="android-modal-heading" class="modal-title">SlipPact Android 版封閉測試招募</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-android-modal aria-label="關閉">×</button>
+      </div>
+      <p class="modal-lead">
+        採用同源 KMP 防損排程核心與 SQLCipher 4.6.1 全庫加密打造、且預設零宣告 INTERNET 網路權限的 SlipPact Android 版正準備開放 Google Play 測試。歡迎來信預約第一波通知！
+      </p>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="modal-step-tag">免註冊帳號 ‧ 直接信箱聯繫</div>
+          <h4>預約 Google Play 上架與測試通知</h4>
+          <p>點擊下方按鈕前往技術支援中心寄信告訴我們，開放下載時將第一時間通知您。</p>
+          <a class="btn btn-primary" href="./support.html">前往技術支援中心聯繫我們 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 SlipPact 保固收據與退貨續約管家 ‧ 保留一切權利。</div>
+      <div class="footer-links">
+        <a href="./index.html">首頁</a>
+        <a href="./support.html">技術支援與常見問題</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+        <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">公開問題回報區</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

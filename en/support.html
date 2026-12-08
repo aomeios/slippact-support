@@ -1,50 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="support" data-page-lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlipPact Support Guide - English</title>
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>SlipPact - Customer Support &amp; FAQ</title>
+  <meta name="description" content="SlipPact Customer Support Center: Share Sheet 3-second receipt capture, PDF &amp; QR invoice import, multi-stage deadline alerts, .slippactbak encrypted migration, and Pro Lifetime restore.">
+  <link rel="canonical" href="https://aomeios.github.io/slippact-support/en/support.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/support.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/support.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/slippact-support/ja/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/slippact-support/support.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-<div class="wrap">
-<div class="brand-row">
-<span class="shield">SP</span>
-<div>
-<h1>SlipPact Customer Support</h1>
-<p>Step-by-step help for backup migration, reminders, and Lifetime Pro.</p>
-</div>
-</div>
-<nav class="lang-switch" aria-label="Language">
-<a href="../en/support.html">English</a> | <a href="../zh/support.html">Traditional Chinese (TW)</a> | <a href="../ja/support.html">Japanese (JP)</a>
-</nav>
-</div>
-</header>
-<main class="wrap">
-<section class="panel">
-<h2>1. Device migration with .slippactbak</h2>
-<ul class="tight">
-<li>On your old device, tap <strong>Backup</strong> on the home bar, choose Export, and set an 8+ character password.</li>
-<li>Transfer the encrypted <code class="pill">.slippactbak</code> file via AirDrop, cable, USB drive, or Files.</li>
-<li>On your new device, tap <strong>Backup</strong>, choose Import, and enter the same password. Even on the Free plan, backups over 15 records restore 100 percent with zero truncation.</li>
-</ul>
-</section>
-<section class="panel">
-<h2>2. Restoring SlipPact Pro ($8.99 USD)</h2>
-<p>Sign in to the same Apple ID or Google Play account used at checkout, open the Pro upgrade sheet, and tap <strong>Restore purchase</strong> (<code class="pill">com.chris.slippact.pro.lifetime</code>). Once verified, your entitlement is hardware-sealed for offline airplane-mode use.</p>
-</section>
-<section class="panel">
-<h2>3. Contact developer support</h2>
-<p>Email: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a> (please include your OS version and issue summary; never attach your backup password).</p>
-</section>
-</main>
-<footer class="site-footer">
-<div class="wrap">
-<p><a href="index.html">Home</a> | <a href="support.html">Support</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a> | <a href="../index.html">Language entrance</a></p>
-<p>Support: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a></p>
-</div>
-</footer>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="SlipPact Icon">
+        <span>SlipPact</span>
+        <span class="brand-badge">Support</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#engine">4-Pillar Vault</a>
+        <a href="./index.html#compare">Why SlipPact</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./support.html" class="active">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="../zh/support.html" class="lang-btn" data-set-lang="zh">Traditional Chinese</a>
+        <a href="./support.html" class="lang-btn active" data-set-lang="en">English</a>
+        <a href="../ja/support.html" class="lang-btn" data-set-lang="ja">Japanese</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>Customer Support &amp; FAQ</h1>
+        <p>Get direct email assistance with zero account login required, or search common guides on Share Sheet capture, multi-stage reminders, A4 claim sheets, and encrypted device migration below.</p>
+      </div>
+
+      <div class="alert-info" role="note">
+        <h3><span>🛡️</span><span>Privacy-First Support Reminder</span></h3>
+        <p>Because SlipPact stores every receipt inside your local hardware-backed SQLCipher vault with zero cloud accounts, we cannot view or reset your vault remotely. When emailing us, please share your <strong>device model, OS version, and steps to reproduce</strong> — never send your <code>.slippactbak</code> backup password or unmasked sensitive receipts.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 52px;">
+        <div class="card card-highlight">
+          <div class="card-icon">✉️</div>
+          <h3>Direct Email Support (No Login Needed)</h3>
+          <p>Click below to open a pre-filled support email template, or write directly to <code>aomeios.support@gmail.com</code>.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+            <a class="btn btn-primary" data-mailto-template href="mailto:aomeios.support@gmail.com">Email Support (Pre-Filled Template)</a>
+            <button type="button" class="btn btn-outline" data-copy-email>Copy Email Address</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>Public Issue Tracker &amp; Feature Requests</h3>
+          <p>Report bugs or suggest regional receipt formats and workflow improvements on GitHub.</p>
+          <div style="margin-top: auto; padding-top: 20px;">
+            <a class="btn btn-outline" href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issue Tracker ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-header" style="text-align: left; margin: 0 0 20px; max-width: none;">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-search-wrap">
+          <input id="faq-search" type="search" class="faq-search" aria-label="Search FAQ" placeholder="Search topics (e.g., Share Sheet, PDF, thermal, delivery date, 20:30 alert, .slippactbak, 15 items, restore)...">
+        </div>
+        <div class="faq-list">
+          <details id="faq-ingest" class="faq-item" open>
+            <summary>1. How do I save receipts in 3 seconds from the system Share Sheet?</summary>
+            <div class="faq-body">
+              <p>Take a screenshot of an online order or select a receipt photo/PDF in Photos or Files, tap <strong>Share</strong>, and choose <strong>SlipPact</strong> (tip: pin SlipPact to Favorites in your Share Sheet). SlipPact downsamples large photos safely to 2048px, runs on-device OCR to pre-fill merchant, purchase date, currency amount, and order number, and lets you arm reminders with one deadline capsule tap.</p>
+            </div>
+          </details>
+          <details id="faq-evidence" class="faq-item">
+            <summary>2. Can I attach multi-page PDF invoices, serial plates, and faded thermal receipts?</summary>
+            <div class="faq-body">
+              <p>Yes. Each record supports up to <strong>6 encrypted evidence slots</strong> (Receipt, Warranty Card, Serial Plate, Drop-Off/RMA Slip, and rendered local PDF pages up to 24 MiB per file). Turn on <strong>Thermal B&amp;W Contrast Boost</strong> when scanning low-contrast paper receipts, or tap OCR candidate chips to paste model numbers and serial numbers without typing.</p>
+            </div>
+          </details>
+          <details id="faq-deadlines" class="faq-item">
+            <summary>3. How do delivery-anchored return windows, registration deadlines, and recurring trials work?</summary>
+            <div class="faq-body">
+              <p>• <strong>Delivery / Pickup Start Date:</strong> Set an effective delivery date so 7-day, 14-day, or 30-day online return windows count from actual arrival rather than checkout.<br>• <strong>Brand Registration Guard:</strong> Add a post-purchase registration deadline (e.g., 14/30/90 days) so you never miss free extended manufacturer coverage.<br>• <strong>Alert Schedule:</strong> Choose <code>09:00</code>, <code>12:30</code>, or <code>20:30</code> daily delivery in Settings; recurring monthly/quarterly/yearly trials pre-schedule upcoming cycles offline.</p>
+            </div>
+          </details>
+          <details id="faq-claim" class="faq-item">
+            <summary>4. What are Service Counter Mode and the A4 Warranty Claim Sheet PDF?</summary>
+            <div class="faq-body">
+              <p>On any record detail screen, open <strong>Counter Display Mode</strong> for a high-brightness card showing your purchase proof, serial number, and warranty dates at a retail service desk, or tap <strong>Export A4 Claim PDF</strong> to generate a self-contained print/email PDF packet ready for customer support.</p>
+            </div>
+          </details>
+          <details id="faq-softlimit" class="faq-item">
+            <summary>5. What happens after I reach the 15-item Free tier limit?</summary>
+            <div class="faq-body">
+              <p><strong>Zero lockouts and zero data ransom.</strong> All existing records remain 100% viewable, zoomable, searchable, copyable, and backed up with active deadline notifications forever. Only adding a new 16th record or exporting a watermark-free formal A4 PDF invites you to unlock <strong>SlipPact Pro Lifetime</strong> ($8.99 USD once).</p>
+            </div>
+          </details>
+          <details id="faq-backup" class="faq-item">
+            <summary>6. How do I migrate my vault to a new phone with .slippactbak?</summary>
+            <div class="faq-body">
+              <p>Open <strong>Backup</strong> on your old phone, choose <strong>Export Encrypted Backup</strong>, and enter a strong password twice (8+ characters). Transfer the <code>.slippactbak</code> file via AirDrop, USB cable, or Files to your new phone, run optional <strong>Dry-Run Preview</strong> to inspect item/photo counts, and import with the same password. Even on the Free plan, backups containing more than 15 items restore <strong>100% intact with zero truncation</strong>.</p>
+            </div>
+          </details>
+          <details id="faq-restore" class="faq-item">
+            <summary>7. How do I restore SlipPact Pro Lifetime ($8.99 USD) on another device?</summary>
+            <div class="faq-body">
+              <p>SlipPact Pro (<code>com.chris.slippact.pro.lifetime</code>) is a one-time non-consumable purchase with zero recurring charges. Sign into the same Apple ID or Google Play account, open Settings or the Pro sheet, and tap <strong>Restore Purchases</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="copy-toast" class="toast" role="status" aria-live="polite">✓ Copied email: aomeios.support@gmail.com</div>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 SlipPact Warranty &amp; Receipt Vault. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
