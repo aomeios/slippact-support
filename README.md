@@ -47,13 +47,13 @@ Each language section is monolingually isolated (`en` / `zh` / `ja`) and provide
 
 ## Copyright, Procedural Assets & Open-Source Compliance
 
-© 2026 SlipPact (AomeiOS). All rights reserved. Copyright (c) 2026 SlipPact (AomeiOS). All rights reserved.
+Copyright (c) 2026 SlipPact (AomeiOS). All rights reserved.
 
 The originally mathematically procedurally generated insurance-shield icons and no-copyright synthetically generated audio are original procedural assets, with zero third-party image/audio sampling and zero cloud AI watermarking. The `.slippactbak` (`SLIPBK01`) encrypted backup format is public (`SLIPBK01` zero-lock-in / zero-hostage backup specification), so users can freely verify data sovereignty and restore their own backups.
 
 Apple, App Store, iPhone, iPad, iOS, Face ID, Touch ID, Vision, PDFKit, and StoreKit are trademarks of Apple Inc.; Android, Google Play, and ML Kit are trademarks of Google LLC. Third-party retailer names referenced by built-in return and price-protection presets belong to their respective owners and are mentioned descriptively only. SlipPact is an independent application and is not affiliated with, sponsored, or endorsed by Apple Inc., Google LLC, or any such retailer (platform and retailer trademark non-endorsement / non-affiliation disclaimer).
 
-The app directly links zero GPL/LGPL/AGPL components (zero direct linking to GPL/LGPL/AGPL components); full third-party notices are listed in `THIRD_PARTY_NOTICES.md` and on the trilingual licenses pages:
+The app directly links zero GPL/LGPL/AGPL components; full third-party notices are listed in `THIRD_PARTY_NOTICES.md` and on the trilingual licenses pages:
 
 - English: https://aomeios.github.io/slippact-support/en/licenses.html
 - Traditional Chinese: https://aomeios.github.io/slippact-support/zh/licenses.html
