@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>SlipPact — 共有シートから3秒登録。保証書・レシート・返品期限・無料トライアル解約忘れを防ぐ完全オフライン保管庫</title>
-  <meta name="description" content="SlipPactは家電の保証書・感熱紙レシート・ネット通販の返品期限・サブスク無料トライアル更新日を端末内で一括管理する完全オフライン保管庫です。SQLCipher AES-256暗号化、A4保証修理・サポート申請書PDF出力、口座連携不要、¥1,400の買い切りに対応。">
+  <meta name="description" content="SlipPactは家電の保証書・感熱紙レシート・ネット通販の返品期限・サブスク無料トライアル更新日を端末内で一括管理する完全オフライン保管庫です。SQLCipher AES-256暗号化、A4保証修理・サポート申請書PDF出力、口座連携不要、ストア表示価格での一度きりの買い切りに対応。">
   <link rel="canonical" href="https://aomeios.github.io/slippact-support/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/">
@@ -32,6 +32,7 @@
         <a href="./support.html">サポート</a>
         <a href="./privacy.html">プライバシー</a>
         <a href="./terms.html">利用規約</a>
+        <a href="./licenses.html">ライセンス</a>
       </nav>
       <div class="lang-switcher" role="navigation" aria-label="言語切り替え">
         <a href="../zh/index.html" class="lang-btn" data-set-lang="zh">繁体字中国語</a>
@@ -45,7 +46,7 @@
       <div class="container">
         <img src="../assets/icon.png" alt="SlipPact アイコン" class="hero-icon">
         <div>
-          <span class="eyebrow">🛡️ SQLCipher ハードウェア暗号化・共有シート3秒OCR登録・¥1,400 買い切りサブスクなし</span>
+          <span class="eyebrow">🛡️ SQLCipher ハードウェア暗号化・共有シート3秒OCR登録・買い切り・ストア表示価格・サブスクなし</span>
         </div>
         <h1>スクショ共有から3秒で保管。<br><span class="accent-text">返品期限・家電保証書・無料トライアル解約忘れをゼロに。</span></h1>
         <p class="hero-sub">
@@ -83,7 +84,7 @@
             <span>購入レシート・型番・シリアル番号をA4判1枚に整形してPDF出力</span>
           </div>
           <div class="trust-pill">
-            <strong>¥1,400（$8.99）買い切り</strong>
+            <strong>買い切り（ストア表示価格）</strong>
             <span>無料枠15件ずっと利用可能・口座連携なし・広告ゼロ・月額課金なし</span>
           </div>
         </div>
@@ -190,6 +191,79 @@
       </div>
     </section>
 
+    <section id="open-backup-spec" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>どこへでも持ち出せる：.slippactbak オフライン復号仕様</h2>
+          <p>バックアップは文書化されたバイナリ形式であり、ブラックボックスではありません。保証書・レシートの金庫は、下記の参照スクリプトだけでオフライン検証と復号ができ、SlipPact のサーバー、アカウント、ネットワークは不要です。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>SLIPBK01 バイナリ形式（60バイト・ヘッダーAAD）</h3>
+            <ul class="check-list">
+              <li><span>ファイルサイズ：76バイトから33,554,432バイト（32 MiB）まで。</span></li>
+              <li><span>バイト [0..8)：ASCIIマジック "SLIPBK01"（53 4C 49 50 42 4B 30 31）。</span></li>
+              <li><span>バイト [8]：形式バージョン 0x01。バイト [9]：KDF識別子 0x01（PBKDF2-HMAC-SHA256）。</span></li>
+              <li><span>バイト [10..14)：ビッグエンディアン32ビット無符号の反復回数、既定値1,200,000、許容範囲1,200,000から5,000,000まで。</span></li>
+              <li><span>バイト [14..16)：予約済み 0x00 0x00。バイト [16..48)：CSPRNGランダムソルト32バイト。</span></li>
+              <li><span>バイト [48..60)：AES-GCMランダム初期ベクトル12バイト。</span></li>
+              <li><span>バイト [60..end)：AES-256-GCM暗号文と末尾16バイトタグ。60バイトヘッダー全体をAADとして束ねます。</span></li>
+            </ul>
+            <p>鍵は PBKDF2-HMAC-SHA256(password_utf8, salt, iterations, dklen=32) で導出します。復号後は標準UTF-8 JSONとなり、schemaVersion、exportedEpochMillis、items、attachments[].jpegBase64（レシートJPEG）が含まれます。</p>
+          </div>
+          <div class="card">
+            <h3>機種変更の3ステップ</h3>
+            <p>本機暗号化データベースは安全設計により iCloud 自動引き継ぎ対象外 であり、Googleの平文クラウドバックアップにも含まれません。機種変更時は次の手順で移行してください。</p>
+            <ul class="check-list">
+              <li><span>第1ステップ：旧機でバックアップ画面を開き .slippactbak を書き出します（32 MiB上限に近い場合は進行中／アーカイブの分割書き出しを利用し、設定したパスワードを控えます）。</span></li>
+              <li><span>第2ステップ：AirDrop、ファイルApp、またはUSBで新機へ送り、取り込み前の確認と復元を行い、レシート写真が開けることを確認します。</span></li>
+              <li><span>第3ステップ：新機で件数と写真が揃ったことを確認してから、旧機を消去またはリセットします。</span></li>
+            </ul>
+            <p>詳細は <a href="./support.html">サポートとFAQ</a> をご覧ください。</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <h3>オフライン参照スクリプト（Python）</h3>
+          <p>.slippactbak を読み込み、60バイトのSLIPBK01ヘッダーを検証し、鍵を導出して hdr = raw[:60] をAADとして復号し、vault.json とすべてのレシート .jpg を復元します。</p>
+          <pre style="overflow-x: auto;"><code># Offline .slippactbak unpacker: python3 unpack.py FILE PASSWORD OUT_DIR
+import base64
+import hashlib
+import json
+import sys
+from pathlib import Path
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def main() -&gt; None:
+    if len(sys.argv) != 4:
+        raise SystemExit("usage: unpack.py FILE PASSWORD OUT_DIR")
+    raw = Path(sys.argv[1]).read_bytes()
+    if len(raw) &lt; 76 or len(raw) &gt; 33_554_432:
+        raise SystemExit("bad file size")
+    hdr = raw[:60]
+    if hdr[:8] != b"SLIPBK01" or hdr[8] != 1 or hdr[9] != 1:
+        raise SystemExit("bad SLIPBK01 header")
+    if hdr[14:16] != b"\x00\x00":
+        raise SystemExit("reserved bytes must be zero")
+    iterations = int.from_bytes(hdr[10:14], "big")
+    if iterations &lt; 1_200_000 or iterations &gt; 5_000_000:
+        raise SystemExit("iterations out of range")
+    salt = hdr[16:48]
+    iv = hdr[48:60]
+    key = hashlib.pbkdf2_hmac("sha256", sys.argv[2].encode("utf-8"), salt, iterations, dklen=32)
+    plain = AESGCM(key).decrypt(iv, raw[60:], hdr)
+    data = json.loads(plain.decode("utf-8"))
+    out = Path(sys.argv[3])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "vault.json").write_bytes(plain)
+    for att in data.get("attachments", []):
+        name = Path(att["sourceRelativePath"]).name
+        (out / name).write_bytes(base64.b64decode(att["jpegBase64"]))
+    print("items:", len(data.get("items", [])), "attachments:", len(data.get("attachments", [])))
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+      </div>
+    </section>
+
     <section id="compare" class="section">
       <div class="container">
         <div class="section-header">
@@ -237,10 +311,10 @@
               </tr>
               <tr>
                 <td>料金体系</td>
-                <td class="col-slippact"><strong>15件まで永久無料</strong> または <strong>¥1,400 買い切り</strong></td>
+                <td class="col-slippact"><strong>15件まで永久無料</strong> または <strong>買い切り（ストア表示価格）</strong></td>
                 <td>無料</td>
-                <td>年額 ¥3,000〜¥6,000 の継続課金</td>
-                <td>年額 ¥7,000〜¥20,000 の継続課金</td>
+                <td>毎年自動更新される継続課金サブスク</td>
+                <td>毎年自動更新される継続課金サブスク</td>
               </tr>
             </tbody>
           </table>
@@ -271,7 +345,7 @@
           <div class="card card-highlight">
             <span class="plan-pill">★ 一度きりの購入・永久解放</span>
             <h3>SlipPact Pro 買い切り版</h3>
-            <div class="price-tag">¥1,400 <small>買い切り（$8.99 USD）</small></div>
+            <div class="price-tag">買い切り <small>ストア表示価格・サブスクなし</small></div>
             <div class="price-note">非消耗型アイテム（com.chris.slippact.pro.lifetime）・自動更新課金なし</div>
             <ul class="check-list">
               <li><span><strong>無制限のレシート・保証書・返品期限・サブスク保管容量</strong></span></li>
@@ -289,7 +363,7 @@
         </div>
 
         <div class="sovereignty-banner" id="privacy">
-          🛡️ <strong>既存データを人質に取らない「ソフトリミット保証」</strong>：無料プランのまま15件を超える <code>.slippactbak</code> バックアップを復元した場合も、<strong>1件も切り捨てず100%データベースへ復元</strong>されます。また15件到達後も、既存レシートの閲覧・拡大・シリアル番号コピー・期限通知・バックアップ出力は<strong>永久に制限なく利用可能</strong>です。詳細は <a href="./privacy.html">プライバシーポリシー</a>・<a href="./support.html" id="faq">サポート＆よくある質問</a>・<a href="./terms.html">利用規約</a> をご覧ください。
+          🛡️ <strong>既存データを人質に取らない「ソフトリミット保証」</strong>：無料プランのまま15件を超える <code>.slippactbak</code> バックアップを復元した場合も、<strong>1件も切り捨てず100%データベースへ復元</strong>されます。また15件到達後も、既存レシートの閲覧・拡大・シリアル番号コピー・期限通知・バックアップ出力は<strong>永久に制限なく利用可能</strong>です。詳細は <a href="./privacy.html">プライバシーポリシー</a>・<a href="./support.html" id="faq">サポート＆よくある質問</a>・<a href="./terms.html">利用規約</a>・<a href="./licenses.html">著作権・OSSライセンス</a> をご覧ください。
         </div>
       </div>
     </section>
@@ -305,7 +379,7 @@
         <button type="button" class="modal-close" data-close-android-modal aria-label="閉じる">×</button>
       </div>
       <p class="modal-lead">
-        同一のKMP期限計算エンジンとSQLCipher 4.6.1暗号化を採用し、通信権限（INTERNET）ゼロで動作するSlipPact Android版は現在Google Play公開準備中です。先行テスト通知をご希望の方はサポート窓口よりお知らせください。
+        同一のKMP期限計算エンジンとSQLCipher 4.14暗号化を採用し、通信権限（INTERNET）ゼロで動作するSlipPact Android版は現在Google Play公開準備中です。先行テスト通知をご希望の方はサポート窓口よりお知らせください。
       </p>
       <div class="modal-steps">
         <div class="modal-step">
@@ -325,6 +399,7 @@
         <a href="./support.html">サポート＆よくある質問</a>
         <a href="./privacy.html">プライバシーポリシー</a>
         <a href="./terms.html">利用規約</a>
+        <a href="./licenses.html">著作権・OSSライセンス</a>
         <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">公開フィードバック</a>
       </div>
     </div>

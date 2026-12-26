@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>SlipPact - Offline Warranty, Receipt, Return Window &amp; Trial Renewal Vault</title>
-  <meta name="description" content="SlipPact is a 100% offline receipt OCR, return-window countdown, appliance warranty vault, and free-trial cancel reminder app. Hardware-backed SQLCipher AES-256 encryption, Share Sheet 3-second ingest, 1-page A4 claim PDF, zero bank links, and an $8.99 one-time lifetime unlock.">
+  <meta name="description" content="SlipPact is a 100% offline receipt OCR, return-window countdown, appliance warranty vault, and free-trial cancel reminder app. Hardware-backed SQLCipher AES-256 encryption, Share Sheet 3-second ingest, 1-page A4 claim PDF, zero bank links, and a one-time lifetime unlock (live store price, zero subscription).">
   <link rel="canonical" href="https://aomeios.github.io/slippact-support/en/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/">
@@ -32,6 +32,7 @@
         <a href="./support.html">Support &amp; FAQ</a>
         <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
+        <a href="./licenses.html">Licenses</a>
       </nav>
       <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
         <a href="../zh/index.html" class="lang-btn" data-set-lang="zh">Traditional Chinese</a>
@@ -45,7 +46,7 @@
       <div class="container">
         <img src="../assets/icon.png" alt="SlipPact App Icon" class="hero-icon">
         <div>
-          <span class="eyebrow">Hardware-Backed SQLCipher AES-256 - Share Sheet 3-Second OCR - $8.99 Lifetime Unlock</span>
+          <span class="eyebrow">Hardware-Backed SQLCipher AES-256 - Share Sheet 3-Second OCR - One-Time Lifetime Unlock</span>
         </div>
         <h1>Save Any Receipt in 3 Seconds.<br><span class="accent-text">Never Miss a Return, Warranty Claim, or Trial Cancel.</span></h1>
         <p class="hero-sub">
@@ -83,7 +84,7 @@
             <span>Export print-ready repair proof with thermal contrast boost &amp; S/N summary</span>
           </div>
           <div class="trust-pill">
-            <strong>$8.99 One-Time Buyout</strong>
+            <strong>One-Time Buyout</strong>
             <span>15 full items free forever; zero bank links, zero cloud risk, zero subscriptions</span>
           </div>
         </div>
@@ -190,6 +191,79 @@
       </div>
     </section>
 
+    <section id="open-backup-spec" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Zero Vendor Lock-In: Open .slippactbak Offline Decryption Spec</h2>
+          <p>Your backup is a documented binary format, not a black box. Anyone can verify and unpack it offline with the reference script below - no SlipPact server, account, or network is involved.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>SLIPBK01 Binary Layout (60-Byte Header AAD)</h3>
+            <ul class="check-list">
+              <li><span>File size: 76 bytes to 33,554,432 bytes (32 MiB).</span></li>
+              <li><span>Bytes [0..8): ASCII magic "SLIPBK01" (53 4C 49 50 42 4B 30 31).</span></li>
+              <li><span>Byte [8]: format version 0x01. Byte [9]: KDF id 0x01 (PBKDF2-HMAC-SHA256).</span></li>
+              <li><span>Bytes [10..14): big-endian unsigned iteration count, default 1,200,000, allowed 1,200,000 to 5,000,000.</span></li>
+              <li><span>Bytes [14..16): reserved 0x00 0x00. Bytes [16..48): 32-byte CSPRNG salt.</span></li>
+              <li><span>Bytes [48..60): 12-byte AES-GCM random IV.</span></li>
+              <li><span>Bytes [60..end): AES-256-GCM ciphertext plus trailing 16-byte tag, with the full 60-byte header bound as AAD.</span></li>
+            </ul>
+            <p>Key: PBKDF2-HMAC-SHA256(password_utf8, salt, iterations, dklen=32). Plaintext is UTF-8 JSON with schemaVersion, exportedEpochMillis, items, and attachments[].jpegBase64 receipt JPEG data.</p>
+          </div>
+          <div class="card">
+            <h3>Switching Phones in 3 Steps</h3>
+            <p>The encrypted local vault is excluded from iCloud and Google plain-text cloud backups by design, so migrate explicitly:</p>
+            <ul class="check-list">
+              <li><span>Step 1: On the old phone, export .slippactbak from the backup page (use split in-progress / archived export near the 32 MiB high-water mark) and remember your password.</span></li>
+              <li><span>Step 2: Transfer via AirDrop, the Files app, or USB to the new phone, run import preview, restore, and confirm receipt photos open.</span></li>
+              <li><span>Step 3: Only after counts and photos are verified complete on the new phone, erase or reset the old phone.</span></li>
+            </ul>
+            <p>Questions? See <a href="./support.html">Support &amp; FAQ</a>.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <h3>Offline Reference Unpacker (Python)</h3>
+          <p>Reads a .slippactbak file, verifies the 60-byte SLIPBK01 header, derives the key, decrypts with hdr = raw[:60] as AAD, writes vault.json, and restores every receipt .jpg.</p>
+          <pre style="overflow-x: auto;"><code># Offline .slippactbak unpacker: python3 unpack.py FILE PASSWORD OUT_DIR
+import base64
+import hashlib
+import json
+import sys
+from pathlib import Path
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def main() -&gt; None:
+    if len(sys.argv) != 4:
+        raise SystemExit("usage: unpack.py FILE PASSWORD OUT_DIR")
+    raw = Path(sys.argv[1]).read_bytes()
+    if len(raw) &lt; 76 or len(raw) &gt; 33_554_432:
+        raise SystemExit("bad file size")
+    hdr = raw[:60]
+    if hdr[:8] != b"SLIPBK01" or hdr[8] != 1 or hdr[9] != 1:
+        raise SystemExit("bad SLIPBK01 header")
+    if hdr[14:16] != b"\x00\x00":
+        raise SystemExit("reserved bytes must be zero")
+    iterations = int.from_bytes(hdr[10:14], "big")
+    if iterations &lt; 1_200_000 or iterations &gt; 5_000_000:
+        raise SystemExit("iterations out of range")
+    salt = hdr[16:48]
+    iv = hdr[48:60]
+    key = hashlib.pbkdf2_hmac("sha256", sys.argv[2].encode("utf-8"), salt, iterations, dklen=32)
+    plain = AESGCM(key).decrypt(iv, raw[60:], hdr)
+    data = json.loads(plain.decode("utf-8"))
+    out = Path(sys.argv[3])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "vault.json").write_bytes(plain)
+    for att in data.get("attachments", []):
+        name = Path(att["sourceRelativePath"]).name
+        (out / name).write_bytes(base64.b64decode(att["jpegBase64"]))
+    print("items:", len(data.get("items", [])), "attachments:", len(data.get("attachments", [])))
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+      </div>
+    </section>
+
     <section id="compare" class="section">
       <div class="container">
         <div class="section-header">
@@ -237,10 +311,10 @@
               </tr>
               <tr>
                 <td>Pricing Model</td>
-                <td class="col-slippact"><strong>15 Free Forever</strong> or <strong>$8.99 Once</strong></td>
+                <td class="col-slippact"><strong>15 Free Forever</strong> or <strong>One-Time Purchase</strong></td>
                 <td>Free</td>
-                <td>$20-$40/yr recurring subscription</td>
-                <td>$48-$144/yr subscription</td>
+                <td>Recurring yearly subscription, auto-renews</td>
+                <td>Recurring yearly subscription, auto-renews</td>
               </tr>
             </tbody>
           </table>
@@ -271,7 +345,7 @@
           <div class="card card-highlight">
             <span class="plan-pill">One-Time Purchase - Own Forever</span>
             <h3>SlipPact Pro Lifetime</h3>
-            <div class="price-tag">$8.99 <small>once (USD)</small></div>
+            <div class="price-tag">One-Time <small>live store price - zero subscription</small></div>
             <div class="price-note">Single non-consumable purchase (com.chris.slippact.pro.lifetime) - Zero recurring fees</div>
             <ul class="check-list">
               <li><span><strong>Unlimited receipt, return, warranty &amp; trial capacity</strong></span></li>
@@ -289,7 +363,7 @@
         </div>
 
         <div class="sovereignty-banner" id="privacy">
-          🛡️ <strong>Soft-Limit Grace Rule &amp; Zero Data Ransom Guarantee</strong>: SlipPact never locks your existing records and never truncates backups. Importing a <code>.slippactbak</code> backup with more than 15 items on the Free tier writes <strong>100% of your records intact</strong>, and every existing receipt photo, serial number copy, reminder, and backup export stays permanently accessible. Read our <a href="./privacy.html">Privacy Policy</a>, <a href="./support.html" id="faq">Support &amp; FAQ</a>, and <a href="./terms.html">Terms of Use</a>.
+          🛡️ <strong>Soft-Limit Grace Rule &amp; Zero Data Ransom Guarantee</strong>: SlipPact never locks your existing records and never truncates backups. Importing a <code>.slippactbak</code> backup with more than 15 items on the Free tier writes <strong>100% of your records intact</strong>, and every existing receipt photo, serial number copy, reminder, and backup export stays permanently accessible. Read our <a href="./privacy.html">Privacy Policy</a>, <a href="./support.html" id="faq">Support &amp; FAQ</a>, <a href="./terms.html">Terms of Use</a>, and <a href="./licenses.html">Copyright &amp; Open Source Licenses</a>.
         </div>
       </div>
     </section>
@@ -305,7 +379,7 @@
         <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
       </div>
       <p class="modal-lead">
-        Built on the exact same KMP pure-calendar engine and SQLCipher 4.6.1 vault — with zero Android INTERNET permission declared in AndroidManifest.xml — SlipPact for Android is preparing for Google Play release.
+        Built on the exact same KMP pure-calendar engine and SQLCipher 4.14 vault — with zero Android INTERNET permission declared in AndroidManifest.xml — SlipPact for Android is preparing for Google Play release.
       </p>
       <div class="modal-steps">
         <div class="modal-step">
@@ -325,6 +399,7 @@
         <a href="./support.html">Support &amp; FAQ</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Use</a>
+        <a href="./licenses.html">Open Source Licenses</a>
         <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a>
       </div>
     </div>

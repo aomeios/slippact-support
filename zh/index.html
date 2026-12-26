@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>SlipPact — 截圖分享 3 秒入庫的本機離線收據保固、網購鑑賞期與試用防扣款保險庫</title>
-  <meta name="description" content="SlipPact 是 100% 本機離線的統一發票與收據掃描、網購鑑賞期退貨提醒、3C 家電保固卡與免費試用自動續約防扣款管家。支援 SQLCipher 硬體級雙層加密、一鍵匯出 A4 出保憑證 PDF、免連網銀與 NT$ 290 終身買斷。">
+  <meta name="description" content="SlipPact 是 100% 本機離線的統一發票與收據掃描、網購鑑賞期退貨提醒、3C 家電保固卡與免費試用自動續約防扣款管家。支援 SQLCipher 硬體級雙層加密、一鍵匯出 A4 出保憑證 PDF、免連網銀與依商店即時顯示價格的一次買斷（免月費訂閱）。">
   <link rel="canonical" href="https://aomeios.github.io/slippact-support/zh/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/slippact-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/slippact-support/en/">
@@ -32,6 +32,7 @@
         <a href="./support.html">技術支援</a>
         <a href="./privacy.html">隱私權政策</a>
         <a href="./terms.html">使用條款</a>
+        <a href="./licenses.html">版權與授權</a>
       </nav>
       <div class="lang-switcher" role="navigation" aria-label="語言切換">
         <a href="./index.html" class="lang-btn active" data-set-lang="zh">繁體中文</a>
@@ -45,7 +46,7 @@
       <div class="container">
         <img src="../assets/icon.png" alt="SlipPact 標誌" class="hero-icon">
         <div>
-          <span class="eyebrow">🛡️ SQLCipher 硬體雙層加密 ‧ 分享單 3 秒離線辨識 ‧ NT$ 290 一次買斷零訂閱</span>
+          <span class="eyebrow">🛡️ SQLCipher 硬體雙層加密 ‧ 分享單 3 秒離線辨識 ‧ 一次買斷 ‧ 依商店即時顯示 ‧ 免月費訂閱</span>
         </div>
         <h1>截圖分享 3 秒閃電入庫，<br><span class="accent-text">網購鑑賞期、3C 保固卡與試用續約不再白白賠錢</span></h1>
         <p class="hero-sub">
@@ -83,7 +84,7 @@
             <span>同頁整合高清增晰發票、保固期間與 S/N 機身序號，客服一次收齊</span>
           </div>
           <div class="trust-pill">
-            <strong>NT$ 290 終身一次買斷</strong>
+            <strong>終身一次買斷</strong>
             <span>免費版永久含 15 筆完整額度；免註冊、零廣告、超額還原零鎖庫</span>
           </div>
         </div>
@@ -190,6 +191,79 @@
       </div>
     </section>
 
+    <section id="open-backup-spec" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>零廠商綁架：.slippactbak 公開離線解密規格</h2>
+          <p>備份檔是公開記載的二進位格式，不是黑箱。任何人都能用下方參考腳本離線驗證與解包，不需要 SlipPact 伺服器、帳號或網路。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>SLIPBK01 二進位版面（60 Bytes 標頭 AAD）</h3>
+            <ul class="check-list">
+              <li><span>檔案大小：76 Bytes 至 33,554,432 Bytes（32 MiB）。</span></li>
+              <li><span>Bytes [0..8)：ASCII 魔術字元 "SLIPBK01"（53 4C 49 50 42 4B 30 31）。</span></li>
+              <li><span>Byte [8]：格式版本 0x01。Byte [9]：KDF 識別碼 0x01（PBKDF2-HMAC-SHA256）。</span></li>
+              <li><span>Bytes [10..14)：大端序 32 位元無號整數迭代次數，預設 1,200,000，合法區間 1,200,000 至 5,000,000。</span></li>
+              <li><span>Bytes [14..16)：保留位元組 0x00 0x00。Bytes [16..48)：CSPRNG 隨機鹽值 32 Bytes。</span></li>
+              <li><span>Bytes [48..60)：AES-GCM 隨機初始向量 12 Bytes。</span></li>
+              <li><span>Bytes [60..end)：AES-256-GCM 密文與末尾 16 Bytes 驗證標籤，並將完整 60 Bytes 標頭綁定為 AAD。</span></li>
+            </ul>
+            <p>金鑰由 PBKDF2-HMAC-SHA256(password_utf8, salt, iterations, dklen=32) 推導。解密後為標準 UTF-8 JSON，含 schemaVersion、exportedEpochMillis、items 與 attachments[].jpegBase64 收據 JPEG 資料。</p>
+          </div>
+          <div class="card">
+            <h3>換機 3 步防遺失</h3>
+            <p>本機加密資料庫依安全隔離設計，排除於 iCloud 與 Google 雲端明文備份之外，換機時請依下列步驟辦理：</p>
+            <ul class="check-list">
+              <li><span>第 1 步：舊機開啟備份頁匯出 .slippactbak（容量接近 32 MiB 高水位時，可用進行中／歷史歸檔分卷匯出），並妥善記住自訂密碼。</span></li>
+              <li><span>第 2 步：透過 AirDrop、檔案 App 或 USB 傳至新機，完成匯入預檢與還原，確認收據圖片可正常開啟。</span></li>
+              <li><span>第 3 步：確認新機筆數與照片完整無誤後，再清除或重置舊手機。</span></li>
+            </ul>
+            <p>問題請見 <a href="./support.html">支援與常見問題</a>。</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <h3>離線參考解包腳本（Python）</h3>
+          <p>讀取 .slippactbak、驗證 60 Bytes 的 SLIPBK01 標頭、推導金鑰、以 hdr = raw[:60] 作為 AAD 解密、寫出 vault.json，並還原所有收據 .jpg。</p>
+          <pre style="overflow-x: auto;"><code># Offline .slippactbak unpacker: python3 unpack.py FILE PASSWORD OUT_DIR
+import base64
+import hashlib
+import json
+import sys
+from pathlib import Path
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def main() -&gt; None:
+    if len(sys.argv) != 4:
+        raise SystemExit("usage: unpack.py FILE PASSWORD OUT_DIR")
+    raw = Path(sys.argv[1]).read_bytes()
+    if len(raw) &lt; 76 or len(raw) &gt; 33_554_432:
+        raise SystemExit("bad file size")
+    hdr = raw[:60]
+    if hdr[:8] != b"SLIPBK01" or hdr[8] != 1 or hdr[9] != 1:
+        raise SystemExit("bad SLIPBK01 header")
+    if hdr[14:16] != b"\x00\x00":
+        raise SystemExit("reserved bytes must be zero")
+    iterations = int.from_bytes(hdr[10:14], "big")
+    if iterations &lt; 1_200_000 or iterations &gt; 5_000_000:
+        raise SystemExit("iterations out of range")
+    salt = hdr[16:48]
+    iv = hdr[48:60]
+    key = hashlib.pbkdf2_hmac("sha256", sys.argv[2].encode("utf-8"), salt, iterations, dklen=32)
+    plain = AESGCM(key).decrypt(iv, raw[60:], hdr)
+    data = json.loads(plain.decode("utf-8"))
+    out = Path(sys.argv[3])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "vault.json").write_bytes(plain)
+    for att in data.get("attachments", []):
+        name = Path(att["sourceRelativePath"]).name
+        (out / name).write_bytes(base64.b64decode(att["jpegBase64"]))
+    print("items:", len(data.get("items", [])), "attachments:", len(data.get("attachments", [])))
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+      </div>
+    </section>
+
     <section id="compare" class="section">
       <div class="container">
         <div class="section-header">
@@ -237,10 +311,10 @@
               </tr>
               <tr>
                 <td>收費與誠信承諾</td>
-                <td class="col-slippact"><strong>15 筆永久免費</strong> 或 <strong>NT$ 290 一次買斷</strong></td>
+                <td class="col-slippact"><strong>15 筆永久免費</strong> 或 <strong>一次買斷（依商店即時顯示）</strong></td>
                 <td>免費</td>
-                <td>每年約 NT$ 650～1,300 持續訂閱</td>
-                <td>每年約 NT$ 1,500～4,500 高額訂閱</td>
+                <td>每年持續自動扣款訂閱</td>
+                <td>每年持續自動扣款訂閱</td>
               </tr>
             </tbody>
           </table>
@@ -271,7 +345,7 @@
           <div class="card card-highlight">
             <span class="plan-pill">★ 單次買斷 ‧ 終身擁有</span>
             <h3>SlipPact Pro 永久專業版</h3>
-            <div class="price-tag">NT$ 290 <small>一次買斷（$8.99 USD）</small></div>
+            <div class="price-tag">一次買斷 <small>依商店即時顯示 ‧ 免月費訂閱</small></div>
             <div class="price-note">單一非消耗型買斷（SKU：com.chris.slippact.pro.lifetime） ‧ 零自動續訂扣款</div>
             <ul class="check-list">
               <li><span>解鎖 <strong>無限筆數收據、網購鑑賞期、家電保固與試用續約容量</strong></span></li>
@@ -289,7 +363,7 @@
         </div>
 
         <div class="sovereignty-banner" id="privacy">
-          🛡️ <strong>「軟性限制零資料勒索」誠信鐵則</strong>：免費版匯入超過 15 筆之 <code>.slippactbak</code> 加密備份檔時，<strong>100% 完整寫入資料庫絕不截斷</strong>；當筆數達 15 筆且未買斷 Pro 時，所有既有收據檢視、原圖縮放、S/N 序號複製、到期推播與備份匯出 <strong>100% 永久暢通絕不鎖庫</strong>。詳見 <a href="./privacy.html">隱私權政策</a>、<a href="./support.html" id="faq">技術支援與常見問題</a> 與 <a href="./terms.html">使用條款</a>。
+          🛡️ <strong>「軟性限制零資料勒索」誠信鐵則</strong>：免費版匯入超過 15 筆之 <code>.slippactbak</code> 加密備份檔時，<strong>100% 完整寫入資料庫絕不截斷</strong>；當筆數達 15 筆且未買斷 Pro 時，所有既有收據檢視、原圖縮放、S/N 序號複製、到期推播與備份匯出 <strong>100% 永久暢通絕不鎖庫</strong>。詳見 <a href="./privacy.html">隱私權政策</a>、<a href="./support.html" id="faq">技術支援與常見問題</a> 與 <a href="./terms.html">使用條款</a>，以及 <a href="./licenses.html">版權與開源授權</a>。
         </div>
       </div>
     </section>
@@ -305,7 +379,7 @@
         <button type="button" class="modal-close" data-close-android-modal aria-label="關閉">×</button>
       </div>
       <p class="modal-lead">
-        採用同源 KMP 防損排程核心與 SQLCipher 4.6.1 全庫加密打造、且預設零宣告 INTERNET 網路權限的 SlipPact Android 版正準備開放 Google Play 測試。歡迎來信預約第一波通知！
+        採用同源 KMP 防損排程核心與 SQLCipher 4.14 全庫加密打造、且預設零宣告 INTERNET 網路權限的 SlipPact Android 版正準備開放 Google Play 測試。歡迎來信預約第一波通知！
       </p>
       <div class="modal-steps">
         <div class="modal-step">
@@ -325,6 +399,7 @@
         <a href="./support.html">技術支援與常見問題</a>
         <a href="./privacy.html">隱私權政策</a>
         <a href="./terms.html">使用條款</a>
+        <a href="./licenses.html">版權與開源授權</a>
         <a href="https://github.com/aomeios/slippact-support/issues" target="_blank" rel="noopener noreferrer">公開問題回報區</a>
       </div>
     </div>
